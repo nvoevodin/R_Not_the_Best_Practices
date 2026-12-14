@@ -421,6 +421,7 @@ You are going to encounter many instances when you will be trying to match one d
 
 ::: {.infobox .caution data-latex="{caution}"}
 Luckily, conversions are quite simple and very uniform across different types, meaning that the functions are kind of similar. 
+:::
 
 1. Number to Character.
 
