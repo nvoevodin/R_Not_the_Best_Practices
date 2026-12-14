@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html lang="" xml:lang="">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>FlexDahsboard | R, Not the Best Practices</title>
-  <meta name="description" content="There will be some boring, basic shit that I just have to cover, but the majority of it will be practical and interactive." />
-  <meta name="generator" content="bookdown 0.14 and GitBook 2.6.7" />
+  <meta name="description" content="There will be some boring, basic stuff that I just have to cover, but the majority of it will be practical and interactive." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="FlexDahsboard | R, Not the Best Practices" />
   <meta property="og:type" content="book" />
   
-  
-  <meta property="og:description" content="There will be some boring, basic shit that I just have to cover, but the majority of it will be practical and interactive." />
-  <meta name="github-repo" content="rstudio/bookdown-demo" />
+  <meta property="og:description" content="There will be some boring, basic stuff that I just have to cover, but the majority of it will be practical and interactive." />
+  <meta name="github-repo" content="nvoevodin/R_Not_the_Best_Practices" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="FlexDahsboard | R, Not the Best Practices" />
   
-  <meta name="twitter:description" content="There will be some boring, basic shit that I just have to cover, but the majority of it will be practical and interactive." />
+  <meta name="twitter:description" content="There will be some boring, basic stuff that I just have to cover, but the majority of it will be practical and interactive." />
   
 
 <meta name="author" content="Nikita Voevodin" />
 
 
-<meta name="date" content="2020-04-06" />
+<meta name="date" content="2026-12-13" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,7 +32,8 @@
   
 <link rel="prev" href="maps.html"/>
 <link rel="next" href="shiny-bonus.html"/>
-<script src="libs/jquery-2.2.3/jquery.min.js"></script>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
@@ -49,44 +49,34 @@
 
 
 
-
-<script src="libs/htmlwidgets-1.3/htmlwidgets.js"></script>
-<link href="libs/leaflet-1.3.1/leaflet.css" rel="stylesheet" />
-<script src="libs/leaflet-1.3.1/leaflet.js"></script>
-<link href="libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet" />
-<script src="libs/Proj4Leaflet-1.0.1/proj4-compressed.js"></script>
-<script src="libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
-<link href="libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet" />
-<script src="libs/leaflet-binding-2.0.2/leaflet.js"></script>
-<script src="libs/leaflet-providers-1.1.17/leaflet-providers.js"></script>
-<script src="libs/leaflet-providers-plugin-2.0.2/leaflet-providers-plugin.js"></script>
-<link href="libs/leaflet-markercluster-1.0.5/MarkerCluster.css" rel="stylesheet" />
-<link href="libs/leaflet-markercluster-1.0.5/MarkerCluster.Default.css" rel="stylesheet" />
-<script src="libs/leaflet-markercluster-1.0.5/leaflet.markercluster.js"></script>
-<script src="libs/leaflet-markercluster-1.0.5/leaflet.markercluster.freezable.js"></script>
-<script src="libs/leaflet-markercluster-1.0.5/leaflet.markercluster.layersupport.js"></script>
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
 
 
 <style type="text/css">
-a.sourceLine { display: inline-block; line-height: 1.25; }
-a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
-a.sourceLine:empty { height: 1.2em; }
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
-code.sourceCode { white-space: pre; position: relative; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
 pre.sourceCode { margin: 0; }
 @media screen {
 div.sourceCode { overflow: auto; }
 }
 @media print {
-code.sourceCode { white-space: pre-wrap; }
-a.sourceLine { text-indent: -1em; padding-left: 1em; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
-pre.numberSource a.sourceLine
-  { position: relative; left: -4em; }
-pre.numberSource a.sourceLine::before
-  { content: attr(data-line-number);
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
     position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; pointer-events: all; display: inline-block;
+    border: none; display: inline-block;
     -webkit-touch-callout: none; -webkit-user-select: none;
     -khtml-user-select: none; -moz-user-select: none;
     -ms-user-select: none; user-select: none;
@@ -95,15 +85,15 @@ pre.numberSource a.sourceLine::before
   }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
 div.sourceCode
-  {  }
+  {   }
 @media screen {
-a.sourceLine::before { text-decoration: underline; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
 code span.at { color: #7d9029; } /* Attribute */
 code span.bn { color: #40a070; } /* BaseN */
-code span.bu { } /* BuiltIn */
+code span.bu { color: #008000; } /* BuiltIn */
 code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
 code span.ch { color: #4070a0; } /* Char */
 code span.cn { color: #880000; } /* Constant */
@@ -116,7 +106,7 @@ code span.er { color: #ff0000; font-weight: bold; } /* Error */
 code span.ex { } /* Extension */
 code span.fl { color: #40a070; } /* Float */
 code span.fu { color: #06287e; } /* Function */
-code span.im { } /* Import */
+code span.im { color: #008000; font-weight: bold; } /* Import */
 code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
 code span.kw { color: #007020; font-weight: bold; } /* Keyword */
 code span.op { color: #666666; } /* Operator */
@@ -128,6 +118,11 @@ code span.st { color: #4070a0; } /* String */
 code span.va { color: #19177c; } /* Variable */
 code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -146,12 +141,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><a href="./">R, Not the Best Practices</a></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a><ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
 <li class="chapter" data-level="0.1" data-path="index.html"><a href="index.html#what-this-book-is-and-is-not"><i class="fa fa-check"></i><b>0.1</b> What This Book Is and Is Not</a></li>
 <li class="chapter" data-level="0.2" data-path="index.html"><a href="index.html#what-will-this-book-teach-you"><i class="fa fa-check"></i><b>0.2</b> What Will This Book Teach You</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html"><i class="fa fa-check"></i>Languages, Infrastructure, and Myself</a><ul>
-<li class="chapter" data-level="0.3" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#programming-languages-and-r-place-among-them"><i class="fa fa-check"></i><b>0.3</b> Programming Languages and R’ Place Among Them</a><ul>
+<li class="chapter" data-level="" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html"><i class="fa fa-check"></i>Languages, Infrastructure, and Myself</a>
+<ul>
+<li class="chapter" data-level="0.3" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#programming-languages-and-r-place-among-them"><i class="fa fa-check"></i><b>0.3</b> Programming Languages and R’ Place Among Them</a>
+<ul>
 <li class="chapter" data-level="0.3.1" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#r"><i class="fa fa-check"></i><b>0.3.1</b> R</a></li>
 <li class="chapter" data-level="0.3.2" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#excel"><i class="fa fa-check"></i><b>0.3.2</b> Excel</a></li>
 <li class="chapter" data-level="0.3.3" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#stata-spss-and-sas"><i class="fa fa-check"></i><b>0.3.3</b> STATA, SPSS, and SAS</a></li>
@@ -161,20 +159,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="0.3.7" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#about-htmlcssjavascript"><i class="fa fa-check"></i><b>0.3.7</b> About HTML/CSS/JavaScript</a></li>
 <li class="chapter" data-level="0.3.8" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#using-the-htmlcssjavascript-in-this-book."><i class="fa fa-check"></i><b>0.3.8</b> Using the HTML/CSS/JavaScript in This Book.</a></li>
 </ul></li>
-<li class="chapter" data-level="0.4" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#about-infrastructure"><i class="fa fa-check"></i><b>0.4</b> About Infrastructure</a><ul>
+<li class="chapter" data-level="0.4" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#about-infrastructure"><i class="fa fa-check"></i><b>0.4</b> About Infrastructure</a>
+<ul>
 <li class="chapter" data-level="0.4.1" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#databases"><i class="fa fa-check"></i><b>0.4.1</b> Databases</a></li>
 <li class="chapter" data-level="0.4.2" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#hosting"><i class="fa fa-check"></i><b>0.4.2</b> Hosting</a></li>
 <li class="chapter" data-level="0.4.3" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#other-tools"><i class="fa fa-check"></i><b>0.4.3</b> Other tools</a></li>
 </ul></li>
-<li class="chapter" data-level="0.5" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#about-me"><i class="fa fa-check"></i><b>0.5</b> About Me</a><ul>
+<li class="chapter" data-level="0.5" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#about-me"><i class="fa fa-check"></i><b>0.5</b> About Me</a>
+<ul>
 <li class="chapter" data-level="0.5.1" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#tlc-datahub"><i class="fa fa-check"></i><b>0.5.1</b> TLC DataHub</a></li>
 <li class="chapter" data-level="0.5.2" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#tlc-vin-decoder"><i class="fa fa-check"></i><b>0.5.2</b> TLC VIN Decoder</a></li>
 <li class="chapter" data-level="0.5.3" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#tlc-datameetup-app"><i class="fa fa-check"></i><b>0.5.3</b> TLC DataMeetup App</a></li>
 <li class="chapter" data-level="0.5.4" data-path="languages-infrastructure-and-myself.html"><a href="languages-infrastructure-and-myself.html#flow-of-this-book"><i class="fa fa-check"></i><b>0.5.4</b> Flow of This Book</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html"><i class="fa fa-check"></i>First Three Months (Maggot)</a><ul>
-<li class="chapter" data-level="0.6" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#messing-around"><i class="fa fa-check"></i><b>0.6</b> Messing Around</a><ul>
+<li class="chapter" data-level="" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html"><i class="fa fa-check"></i>First Three Months (Maggot)</a>
+<ul>
+<li class="chapter" data-level="0.6" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#messing-around"><i class="fa fa-check"></i><b>0.6</b> Messing Around</a>
+<ul>
 <li class="chapter" data-level="0.6.1" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#first-script"><i class="fa fa-check"></i><b>0.6.1</b> First Script</a></li>
 <li class="chapter" data-level="0.6.2" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#layout"><i class="fa fa-check"></i><b>0.6.2</b> Layout</a></li>
 <li class="chapter" data-level="0.6.3" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#saving-r-file"><i class="fa fa-check"></i><b>0.6.3</b> Saving R File</a></li>
@@ -185,88 +187,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="0.6.8" data-path="first-three-months-maggot.html"><a href="first-three-months-maggot.html#second-r-session."><i class="fa fa-check"></i><b>0.6.8</b> Second R Session.</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="your-code-basics.html"><a href="your-code-basics.html"><i class="fa fa-check"></i>Your Code Basics</a><ul>
-<li class="chapter" data-level="0.7" data-path="your-code-basics.html"><a href="your-code-basics.html#data-types-structures"><i class="fa fa-check"></i><b>0.7</b> Data Types &amp; Structures</a><ul>
+<li class="chapter" data-level="" data-path="your-code-basics.html"><a href="your-code-basics.html"><i class="fa fa-check"></i>Your Code Basics</a>
+<ul>
+<li class="chapter" data-level="0.7" data-path="your-code-basics.html"><a href="your-code-basics.html#data-types-structures"><i class="fa fa-check"></i><b>0.7</b> Data Types &amp; Structures</a>
+<ul>
 <li class="chapter" data-level="0.7.1" data-path="your-code-basics.html"><a href="your-code-basics.html#characters"><i class="fa fa-check"></i><b>0.7.1</b> Characters</a></li>
 <li class="chapter" data-level="0.7.2" data-path="your-code-basics.html"><a href="your-code-basics.html#numbers"><i class="fa fa-check"></i><b>0.7.2</b> Numbers</a></li>
 <li class="chapter" data-level="0.7.3" data-path="your-code-basics.html"><a href="your-code-basics.html#booleans-or-logicals"><i class="fa fa-check"></i><b>0.7.3</b> Booleans or Logicals</a></li>
 <li class="chapter" data-level="0.7.4" data-path="your-code-basics.html"><a href="your-code-basics.html#factors"><i class="fa fa-check"></i><b>0.7.4</b> Factors</a></li>
 <li class="chapter" data-level="0.7.5" data-path="your-code-basics.html"><a href="your-code-basics.html#dates-times"><i class="fa fa-check"></i><b>0.7.5</b> Dates &amp; Times</a></li>
 <li class="chapter" data-level="0.7.6" data-path="your-code-basics.html"><a href="your-code-basics.html#type-conversions"><i class="fa fa-check"></i><b>0.7.6</b> Type Conversions</a></li>
-<li class="chapter" data-level="0.7.7" data-path="your-code-basics.html"><a href="your-code-basics.html#vectors"><i class="fa fa-check"></i><b>0.7.7</b> Vectors</a></li>
-<li class="chapter" data-level="0.7.8" data-path="your-code-basics.html"><a href="your-code-basics.html#lists"><i class="fa fa-check"></i><b>0.7.8</b> Lists</a></li>
-<li class="chapter" data-level="0.7.9" data-path="your-code-basics.html"><a href="your-code-basics.html#data-tables-data-frames"><i class="fa fa-check"></i><b>0.7.9</b> Data Tables (Data Frames)</a></li>
-</ul></li>
-<li class="chapter" data-level="0.8" data-path="your-code-basics.html"><a href="your-code-basics.html#coding-tools"><i class="fa fa-check"></i><b>0.8</b> Coding Tools</a><ul>
-<li class="chapter" data-level="0.8.1" data-path="your-code-basics.html"><a href="your-code-basics.html#functions"><i class="fa fa-check"></i><b>0.8.1</b> Functions</a></li>
-<li class="chapter" data-level="0.8.2" data-path="your-code-basics.html"><a href="your-code-basics.html#packages-libraries"><i class="fa fa-check"></i><b>0.8.2</b> Packages (Libraries)</a></li>
-<li class="chapter" data-level="0.8.3" data-path="your-code-basics.html"><a href="your-code-basics.html#data-formats"><i class="fa fa-check"></i><b>0.8.3</b> Data Formats</a></li>
-<li class="chapter" data-level="0.8.4" data-path="your-code-basics.html"><a href="your-code-basics.html#csv"><i class="fa fa-check"></i><b>0.8.4</b> CSV</a></li>
-<li class="chapter" data-level="0.8.5" data-path="your-code-basics.html"><a href="your-code-basics.html#xlsx-excel"><i class="fa fa-check"></i><b>0.8.5</b> XLSX (EXCEL)</a></li>
-<li class="chapter" data-level="0.8.6" data-path="your-code-basics.html"><a href="your-code-basics.html#fst"><i class="fa fa-check"></i><b>0.8.6</b> FST</a></li>
-<li class="chapter" data-level="0.8.7" data-path="your-code-basics.html"><a href="your-code-basics.html#sql-queries"><i class="fa fa-check"></i><b>0.8.7</b> SQL Queries</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="big-assignment.html"><a href="big-assignment.html"><i class="fa fa-check"></i>Big Assignment</a><ul>
-<li class="chapter" data-level="0.9" data-path="big-assignment.html"><a href="big-assignment.html#code-run-through"><i class="fa fa-check"></i><b>0.9</b> Code Run-Through</a><ul>
-<li class="chapter" data-level="0.9.1" data-path="big-assignment.html"><a href="big-assignment.html#step-1"><i class="fa fa-check"></i><b>0.9.1</b> Step 1</a></li>
-<li class="chapter" data-level="0.9.2" data-path="big-assignment.html"><a href="big-assignment.html#step-2"><i class="fa fa-check"></i><b>0.9.2</b> Step 2</a></li>
-<li class="chapter" data-level="0.9.3" data-path="big-assignment.html"><a href="big-assignment.html#step-3"><i class="fa fa-check"></i><b>0.9.3</b> Step 3</a></li>
-<li class="chapter" data-level="0.9.4" data-path="big-assignment.html"><a href="big-assignment.html#step-4"><i class="fa fa-check"></i><b>0.9.4</b> Step 4</a></li>
-<li class="chapter" data-level="0.9.5" data-path="big-assignment.html"><a href="big-assignment.html#step-5"><i class="fa fa-check"></i><b>0.9.5</b> Step 5</a></li>
-<li class="chapter" data-level="0.9.6" data-path="big-assignment.html"><a href="big-assignment.html#step-6"><i class="fa fa-check"></i><b>0.9.6</b> Step 6</a></li>
-</ul></li>
-<li class="chapter" data-level="0.10" data-path="big-assignment.html"><a href="big-assignment.html#figuring-it-out"><i class="fa fa-check"></i><b>0.10</b> Figuring It Out</a></li>
-<li class="chapter" data-level="0.11" data-path="big-assignment.html"><a href="big-assignment.html#tutorial-purgatory"><i class="fa fa-check"></i><b>0.11</b> Tutorial Purgatory</a></li>
-<li class="chapter" data-level="0.12" data-path="big-assignment.html"><a href="big-assignment.html#going-line-by-line"><i class="fa fa-check"></i><b>0.12</b> Going line by line</a><ul>
-<li class="chapter" data-level="0.12.1" data-path="big-assignment.html"><a href="big-assignment.html#step-1-1"><i class="fa fa-check"></i><b>0.12.1</b> Step 1</a></li>
-<li class="chapter" data-level="0.12.2" data-path="big-assignment.html"><a href="big-assignment.html#step-2-1"><i class="fa fa-check"></i><b>0.12.2</b> Step 2</a></li>
-<li class="chapter" data-level="0.12.3" data-path="big-assignment.html"><a href="big-assignment.html#step-3-1"><i class="fa fa-check"></i><b>0.12.3</b> Step 3</a></li>
-<li class="chapter" data-level="0.12.4" data-path="big-assignment.html"><a href="big-assignment.html#step-4-1"><i class="fa fa-check"></i><b>0.12.4</b> Step 4</a></li>
-<li class="chapter" data-level="0.12.5" data-path="big-assignment.html"><a href="big-assignment.html#step-5-1"><i class="fa fa-check"></i><b>0.12.5</b> Step 5</a></li>
-<li class="chapter" data-level="0.12.6" data-path="big-assignment.html"><a href="big-assignment.html#step-6-1"><i class="fa fa-check"></i><b>0.12.6</b> Step 6</a></li>
-</ul></li>
-<li class="chapter" data-level="0.13" data-path="big-assignment.html"><a href="big-assignment.html#working-with-dates"><i class="fa fa-check"></i><b>0.13</b> Working with dates</a><ul>
-<li class="chapter" data-level="0.13.1" data-path="big-assignment.html"><a href="big-assignment.html#as.date-sys.date-sys.time"><i class="fa fa-check"></i><b>0.13.1</b> as.Date(), Sys.Date() &amp; Sys.time()</a></li>
-<li class="chapter" data-level="0.13.2" data-path="big-assignment.html"><a href="big-assignment.html#lubridate"><i class="fa fa-check"></i><b>0.13.2</b> Lubridate</a></li>
-<li class="chapter" data-level="0.13.3" data-path="big-assignment.html"><a href="big-assignment.html#bonus"><i class="fa fa-check"></i><b>0.13.3</b> Bonus</a></li>
-</ul></li>
-<li class="chapter" data-level="0.14" data-path="big-assignment.html"><a href="big-assignment.html#rewriting-our-code"><i class="fa fa-check"></i><b>0.14</b> Rewriting our code</a><ul>
-<li class="chapter" data-level="0.14.1" data-path="big-assignment.html"><a href="big-assignment.html#step-1-2"><i class="fa fa-check"></i><b>0.14.1</b> Step 1</a></li>
-<li class="chapter" data-level="0.14.2" data-path="big-assignment.html"><a href="big-assignment.html#step-2-2"><i class="fa fa-check"></i><b>0.14.2</b> Step 2</a></li>
-<li class="chapter" data-level="0.14.3" data-path="big-assignment.html"><a href="big-assignment.html#step-3-2"><i class="fa fa-check"></i><b>0.14.3</b> Step 3</a></li>
-<li class="chapter" data-level="0.14.4" data-path="big-assignment.html"><a href="big-assignment.html#step-4-2"><i class="fa fa-check"></i><b>0.14.4</b> Step 4</a></li>
-<li class="chapter" data-level="0.14.5" data-path="big-assignment.html"><a href="big-assignment.html#step-5-2"><i class="fa fa-check"></i><b>0.14.5</b> Step 5</a></li>
-<li class="chapter" data-level="0.14.6" data-path="big-assignment.html"><a href="big-assignment.html#step-6-2"><i class="fa fa-check"></i><b>0.14.6</b> Step 6</a></li>
-</ul></li>
-<li class="chapter" data-level="0.15" data-path="big-assignment.html"><a href="big-assignment.html#adding-mpg"><i class="fa fa-check"></i><b>0.15</b> Adding MPG</a></li>
-<li class="chapter" data-level="0.16" data-path="big-assignment.html"><a href="big-assignment.html#charts-reports"><i class="fa fa-check"></i><b>0.16</b> Charts &amp; Reports</a><ul>
-<li class="chapter" data-level="0.16.1" data-path="big-assignment.html"><a href="big-assignment.html#the-setup"><i class="fa fa-check"></i><b>0.16.1</b> The setup</a></li>
-<li class="chapter" data-level="0.16.2" data-path="big-assignment.html"><a href="big-assignment.html#r-markdown"><i class="fa fa-check"></i><b>0.16.2</b> R Markdown</a></li>
-</ul></li>
-<li class="chapter" data-level="0.17" data-path="big-assignment.html"><a href="big-assignment.html#bonus-1"><i class="fa fa-check"></i><b>0.17</b> Bonus</a></li>
-<li class="chapter" data-level="0.18" data-path="big-assignment.html"><a href="big-assignment.html#you-are-not-an-r-maggot-anymore"><i class="fa fa-check"></i><b>0.18</b> You are not an R maggot anymore</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="maps.html"><a href="maps.html"><i class="fa fa-check"></i>Maps</a><ul>
-<li class="chapter" data-level="0.19" data-path="maps.html"><a href="maps.html#maps-different-libraries"><i class="fa fa-check"></i><b>0.19</b> Maps, Different Libraries</a><ul>
-<li class="chapter" data-level="0.19.1" data-path="maps.html"><a href="maps.html#ggplot2"><i class="fa fa-check"></i><b>0.19.1</b> ggplot2</a></li>
-<li class="chapter" data-level="0.19.2" data-path="maps.html"><a href="maps.html#ggmap"><i class="fa fa-check"></i><b>0.19.2</b> ggmap</a></li>
-<li class="chapter" data-level="0.19.3" data-path="maps.html"><a href="maps.html#leaflet"><i class="fa fa-check"></i><b>0.19.3</b> Leaflet</a></li>
-</ul></li>
-<li class="chapter" data-level="0.20" data-path="maps.html"><a href="maps.html#leaflet-deeper-dive"><i class="fa fa-check"></i><b>0.20</b> Leaflet, Deeper Dive</a></li>
-<li class="chapter" data-level="0.21" data-path="maps.html"><a href="maps.html#leaflet-with-real-data"><i class="fa fa-check"></i><b>0.21</b> Leaflet with Real Data</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="flexdahsboard.html"><a href="flexdahsboard.html"><i class="fa fa-check"></i>FlexDahsboard</a><ul>
-<li class="chapter" data-level="0.22" data-path="flexdahsboard.html"><a href="flexdahsboard.html#data"><i class="fa fa-check"></i><b>0.22</b> Data</a></li>
-<li class="chapter" data-level="0.23" data-path="flexdahsboard.html"><a href="flexdahsboard.html#layouts"><i class="fa fa-check"></i><b>0.23</b> Layouts</a><ul>
-<li class="chapter" data-level="0.23.1" data-path="flexdahsboard.html"><a href="flexdahsboard.html#column-based"><i class="fa fa-check"></i><b>0.23.1</b> Column based</a></li>
-<li class="chapter" data-level="0.23.2" data-path="flexdahsboard.html"><a href="flexdahsboard.html#row-based"><i class="fa fa-check"></i><b>0.23.2</b> Row based</a></li>
-</ul></li>
-<li class="chapter" data-level="0.24" data-path="flexdahsboard.html"><a href="flexdahsboard.html#conclusion"><i class="fa fa-check"></i><b>0.24</b> Conclusion</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="shiny-bonus.html"><a href="shiny-bonus.html"><i class="fa fa-check"></i>Shiny (Bonus)</a></li>
-<li class="chapter" data-level="" data-path="final-thoughts.html"><a href="final-thoughts.html"><i class="fa fa-check"></i>Final Thoughts</a></li>
-<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -287,158 +219,156 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           <div class="page-inner">
 
             <section class="normal" id="section-">
-<div id="flexdahsboard" class="section level1 unnumbered">
-<h1>FlexDahsboard</h1>
+<div id="flexdahsboard" class="section level1 unnumbered hasAnchor">
+<h1>FlexDahsboard<a href="flexdahsboard.html#flexdahsboard" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>You are back at work. Your completed your first major assignment and really impressed you superiors. You had a bit more free time and since you did not want to waste it, you spent that time learning interactive mapping techniques. You have built a few prototypes and even showed them around at work. People there are impressed that you continue developing but your place is very bottom-line oriented and you start hearing questions like: ‘how can we use a map like this?’ or ‘can we create a dashboard around it?’. After the euphoria of learning something new and cool subsides, you should really start thinking about the utility of you work.</p>
 <div class="infobox caution">
-<p>Producing scattered visualizations is OK, however, you work will be valued much more if you also include a presentation component to it. What kind of presentation component? Am I not fucking amazing already? You are. Compared to yourself who did not know shit just a few weeks ago, that is.</p>
+<p>Producing scattered visualizations is OK, however, you work will be valued much more if you also include a presentation component to it. What kind of presentation component? Am I not really amazing already? You are. Compared to yourself who did not know stuff just a few weeks ago, that is.</p>
 </div>
 <p>So, put aside your imaginary glory and lets learn another cool presentation tool. It is called ‘Flexdashboard’, and it is similar to Rmarkdown that we covered at the end of the main assignment. The difference is the layout arrangement. The Rmardown is a report type of document where information is presented vertically, paragraph after paragraph. The flexdashboard lets you create a real dashboard with tabs, buttons, drop-downs, etc. It is as static as a markdown, however, if you dive deeper into it, there is a way to make it truly dynamic. We will not be doing that just yet, though. In this section, again, we will learn just enough about the topic so we can add it to our arsenal of R tools.</p>
 <div class="infobox note">
 <p>Before we begin, I want to say that flexdashboard is definitely a useful tool that you should know about. For me personally, it was a stepping stone to the next and the biggest for me topic, ‘RShiny’. Flexdashboard is great to create a quick report in dashboard format, but it lacks features that I was looking for when I was learning. I used it twice during my first year of working with R. The first time for this: <a href="https://medium.com/@NYCTLC/visualizing-taxis-and-for-hire-vehicle-models-in-nyc-19278ad23466" class="uri">https://medium.com/@NYCTLC/visualizing-taxis-and-for-hire-vehicle-models-in-nyc-19278ad23466</a> and particularly for this dashboard: <a href="https://tlc_blog_posts.gitlab.io/word_cloud/car_cloud1.html" class="uri">https://tlc_blog_posts.gitlab.io/word_cloud/car_cloud1.html</a>. The second time was to generate a seriously complicated report for the TLC DATA HUB that I created for the Taxi and Limousine Commission of New York City here: <a href="https://tlcanalytics.shinyapps.io/tlc_dash/" class="uri">https://tlcanalytics.shinyapps.io/tlc_dash/</a> (the button ‘Download This Page’ will generate a flexdashboard report). Although, I am saying that it lacks functionality that I wanted, without knowing it, I would not be able to generate that kind of sophisticated report for the TLC DATA HUB.</p>
 </div>
 <p>Anyway, I want you to create a new project. You should know how by now. If not, go back. In the new project, open a new R file and install the flexdashboard package.</p>
-<div class="sourceCode" id="cb477"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb477-1" data-line-number="1"><span class="kw">install.packages</span>(<span class="st">&#39;flexdashboard&#39;</span>) </a></code></pre></div>
+<div class="sourceCode" id="cb470"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb470-1"><a href="flexdahsboard.html#cb470-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&#39;flexdashboard&#39;</span>) </span></code></pre></div>
 <p>Before we start working on the dashboard, we need to get the data ready again.</p>
-<div id="data" class="section level2">
-<h2><span class="header-section-number">0.22</span> Data</h2>
+<div id="data" class="section level2 hasAnchor" number="0.20">
+<h2><span class="header-section-number">0.20</span> Data<a href="flexdahsboard.html#data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We need to load the libraries and connect to the database again. After that, we will prepare three data-sets that we will display using the dashboard. The first data-set will have crashes per zip-code in 2019, and we will use it for a map. The second data-set will have crashes per month in 2019 and we will create a ggplotly bar plot out of it. The third data-set will have the total number of injured and the total number of killed in those crashes. We will use these numbers for value boxes. Value boxes are important, you will see what they look like.</p>
-<div class="sourceCode" id="cb478"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb478-1" data-line-number="1"><span class="co"># Loading the libraries</span></a>
-<a class="sourceLine" id="cb478-2" data-line-number="2"></a>
-<a class="sourceLine" id="cb478-3" data-line-number="3">    <span class="kw">library</span>(lubridate) </a>
-<a class="sourceLine" id="cb478-4" data-line-number="4">    <span class="kw">library</span>(data.table) </a>
-<a class="sourceLine" id="cb478-5" data-line-number="5">    <span class="kw">library</span>(dplyr) </a>
-<a class="sourceLine" id="cb478-6" data-line-number="6">    <span class="kw">library</span>(tidyr) </a>
-<a class="sourceLine" id="cb478-7" data-line-number="7">    <span class="kw">library</span>(tibble) </a>
-<a class="sourceLine" id="cb478-8" data-line-number="8">    <span class="kw">library</span>(RMySQL)</a></code></pre></div>
-<div class="sourceCode" id="cb479"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb479-1" data-line-number="1"><span class="co"># Connecting to the database</span></a>
-<a class="sourceLine" id="cb479-2" data-line-number="2">connection =<span class="st"> </span></a>
-<a class="sourceLine" id="cb479-3" data-line-number="3"><span class="st">  </span><span class="kw">dbConnect</span>(<span class="dt">drv =</span> <span class="kw">MySQL</span>(), </a>
-<a class="sourceLine" id="cb479-4" data-line-number="4">  <span class="dt">user =</span> <span class="st">&quot;xxx&quot;</span>, </a>
-<a class="sourceLine" id="cb479-5" data-line-number="5">  <span class="dt">password =</span> <span class="st">&#39;xxx&#39;</span>, </a>
-<a class="sourceLine" id="cb479-6" data-line-number="6">  <span class="dt">host =</span> <span class="st">&#39;mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com&#39;</span>, </a>
-<a class="sourceLine" id="cb479-7" data-line-number="7">  <span class="dt">port =</span> <span class="dv">3306</span>, </a>
-<a class="sourceLine" id="cb479-8" data-line-number="8">  <span class="dt">dbname =</span> <span class="st">&#39;nikita99&#39;</span>)</a></code></pre></div>
-<div class="sourceCode" id="cb480"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb480-1" data-line-number="1"><span class="co"># Pulling initial data</span></a>
-<a class="sourceLine" id="cb480-2" data-line-number="2">crashes2019 &lt;-<span class="st"> </span><span class="kw">dbGetQuery</span>(connection, </a>
-<a class="sourceLine" id="cb480-3" data-line-number="3">  <span class="st">&quot;SELECT * </span></a>
-<a class="sourceLine" id="cb480-4" data-line-number="4"><span class="st">  FROM book_pdData </span></a>
-<a class="sourceLine" id="cb480-5" data-line-number="5"><span class="st">  WHERE date &gt;= &#39;2019-01-01&#39; and date &lt; &#39;2020-01-01&#39;</span></a>
-<a class="sourceLine" id="cb480-6" data-line-number="6"><span class="st">  &quot;</span>)</a>
-<a class="sourceLine" id="cb480-7" data-line-number="7"></a>
-<a class="sourceLine" id="cb480-8" data-line-number="8"><span class="co"># The first dataset</span></a>
-<a class="sourceLine" id="cb480-9" data-line-number="9">byZip &lt;-<span class="st"> </span>crashes2019 <span class="op">%&gt;%</span></a>
-<a class="sourceLine" id="cb480-10" data-line-number="10"><span class="st">  </span>dplyr<span class="op">::</span><span class="kw">group_by</span>(zip) <span class="op">%&gt;%</span></a>
-<a class="sourceLine" id="cb480-11" data-line-number="11"><span class="st">  </span><span class="kw">count</span>()</a>
-<a class="sourceLine" id="cb480-12" data-line-number="12"></a>
-<a class="sourceLine" id="cb480-13" data-line-number="13"><span class="co"># The second dataset</span></a>
-<a class="sourceLine" id="cb480-14" data-line-number="14">byMonth &lt;-<span class="st"> </span>crashes2019</a>
-<a class="sourceLine" id="cb480-15" data-line-number="15"></a>
-<a class="sourceLine" id="cb480-16" data-line-number="16">byMonth<span class="op">$</span>date &lt;-<span class="st"> </span>lubridate<span class="op">::</span><span class="kw">ymd</span>(byMonth<span class="op">$</span>date)</a>
-<a class="sourceLine" id="cb480-17" data-line-number="17"></a>
-<a class="sourceLine" id="cb480-18" data-line-number="18">byMonth<span class="op">$</span>date &lt;-<span class="st"> </span>lubridate<span class="op">::</span><span class="kw">floor_date</span>(byMonth<span class="op">$</span>date, <span class="st">&#39;month&#39;</span>)</a>
-<a class="sourceLine" id="cb480-19" data-line-number="19"></a>
-<a class="sourceLine" id="cb480-20" data-line-number="20">byMonth &lt;-<span class="st"> </span>byMonth <span class="op">%&gt;%</span></a>
-<a class="sourceLine" id="cb480-21" data-line-number="21"><span class="st">  </span>dplyr<span class="op">::</span><span class="kw">group_by</span>(date) <span class="op">%&gt;%</span></a>
-<a class="sourceLine" id="cb480-22" data-line-number="22"><span class="st">  </span><span class="kw">count</span>()</a>
-<a class="sourceLine" id="cb480-23" data-line-number="23"></a>
-<a class="sourceLine" id="cb480-24" data-line-number="24"><span class="co"># The third dataset</span></a>
-<a class="sourceLine" id="cb480-25" data-line-number="25">injuredAndKilled &lt;-<span class="st"> </span>crashes2019 <span class="op">%&gt;%</span></a>
-<a class="sourceLine" id="cb480-26" data-line-number="26"><span class="st">  </span>dplyr<span class="op">::</span><span class="kw">summarise</span>(<span class="dt">injured =</span> <span class="kw">sum</span>(injured), <span class="dt">killed =</span> <span class="kw">sum</span>(killed))</a>
-<a class="sourceLine" id="cb480-27" data-line-number="27"></a>
-<a class="sourceLine" id="cb480-28" data-line-number="28"><span class="co"># Saving the datasets</span></a>
-<a class="sourceLine" id="cb480-29" data-line-number="29"><span class="kw">fwrite</span>(byZip, <span class="st">&#39;byZip.csv&#39;</span>)</a>
-<a class="sourceLine" id="cb480-30" data-line-number="30"><span class="kw">fwrite</span>(byMonth, <span class="st">&#39;byMonth.csv&#39;</span>)</a>
-<a class="sourceLine" id="cb480-31" data-line-number="31"><span class="kw">fwrite</span>(injuredAndKilled, <span class="st">&#39;injuredAndKilled.csv&#39;</span>)</a></code></pre></div>
+<div class="sourceCode" id="cb471"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb471-1"><a href="flexdahsboard.html#cb471-1" tabindex="-1"></a><span class="co"># Loading the libraries</span></span>
+<span id="cb471-2"><a href="flexdahsboard.html#cb471-2" tabindex="-1"></a></span>
+<span id="cb471-3"><a href="flexdahsboard.html#cb471-3" tabindex="-1"></a>    <span class="fu">library</span>(lubridate) </span>
+<span id="cb471-4"><a href="flexdahsboard.html#cb471-4" tabindex="-1"></a>    <span class="fu">library</span>(data.table) </span>
+<span id="cb471-5"><a href="flexdahsboard.html#cb471-5" tabindex="-1"></a>    <span class="fu">library</span>(dplyr) </span>
+<span id="cb471-6"><a href="flexdahsboard.html#cb471-6" tabindex="-1"></a>    <span class="fu">library</span>(tidyr) </span>
+<span id="cb471-7"><a href="flexdahsboard.html#cb471-7" tabindex="-1"></a>    <span class="fu">library</span>(tibble) </span>
+<span id="cb471-8"><a href="flexdahsboard.html#cb471-8" tabindex="-1"></a>    <span class="co"># library(RMySQL) # replaced by RMariaDB</span></span></code></pre></div>
+<div class="sourceCode" id="cb472"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb472-1"><a href="flexdahsboard.html#cb472-1" tabindex="-1"></a><span class="co"># Connecting to the database</span></span>
+<span id="cb472-2"><a href="flexdahsboard.html#cb472-2" tabindex="-1"></a>connection <span class="ot">=</span> </span>
+<span id="cb472-3"><a href="flexdahsboard.html#cb472-3" tabindex="-1"></a>  <span class="fu">dbConnect</span>(<span class="at">drv =</span> <span class="fu">MySQL</span>(), </span>
+<span id="cb472-4"><a href="flexdahsboard.html#cb472-4" tabindex="-1"></a>  <span class="at">user =</span> <span class="st">&quot;xxx&quot;</span>, </span>
+<span id="cb472-5"><a href="flexdahsboard.html#cb472-5" tabindex="-1"></a>  <span class="at">password =</span> <span class="st">&#39;xxx&#39;</span>, </span>
+<span id="cb472-6"><a href="flexdahsboard.html#cb472-6" tabindex="-1"></a>  <span class="at">host =</span> <span class="st">&#39;mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com&#39;</span>, </span>
+<span id="cb472-7"><a href="flexdahsboard.html#cb472-7" tabindex="-1"></a>  <span class="at">port =</span> <span class="dv">3306</span>, </span>
+<span id="cb472-8"><a href="flexdahsboard.html#cb472-8" tabindex="-1"></a>  <span class="at">dbname =</span> <span class="st">&#39;nikita99&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb473"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb473-1"><a href="flexdahsboard.html#cb473-1" tabindex="-1"></a><span class="co"># Pulling initial data</span></span>
+<span id="cb473-2"><a href="flexdahsboard.html#cb473-2" tabindex="-1"></a>crashes2019 <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(connection, </span>
+<span id="cb473-3"><a href="flexdahsboard.html#cb473-3" tabindex="-1"></a>  <span class="st">&quot;SELECT * </span></span>
+<span id="cb473-4"><a href="flexdahsboard.html#cb473-4" tabindex="-1"></a><span class="st">  FROM book_pdData </span></span>
+<span id="cb473-5"><a href="flexdahsboard.html#cb473-5" tabindex="-1"></a><span class="st">  WHERE date &gt;= &#39;2019-01-01&#39; and date &lt; &#39;2020-01-01&#39;</span></span>
+<span id="cb473-6"><a href="flexdahsboard.html#cb473-6" tabindex="-1"></a><span class="st">  &quot;</span>)</span>
+<span id="cb473-7"><a href="flexdahsboard.html#cb473-7" tabindex="-1"></a></span>
+<span id="cb473-8"><a href="flexdahsboard.html#cb473-8" tabindex="-1"></a><span class="co"># The first dataset</span></span>
+<span id="cb473-9"><a href="flexdahsboard.html#cb473-9" tabindex="-1"></a>byZip <span class="ot">&lt;-</span> crashes2019 <span class="sc">%&gt;%</span></span>
+<span id="cb473-10"><a href="flexdahsboard.html#cb473-10" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(zip) <span class="sc">%&gt;%</span></span>
+<span id="cb473-11"><a href="flexdahsboard.html#cb473-11" tabindex="-1"></a>  <span class="fu">count</span>()</span>
+<span id="cb473-12"><a href="flexdahsboard.html#cb473-12" tabindex="-1"></a></span>
+<span id="cb473-13"><a href="flexdahsboard.html#cb473-13" tabindex="-1"></a><span class="co"># The second dataset</span></span>
+<span id="cb473-14"><a href="flexdahsboard.html#cb473-14" tabindex="-1"></a>byMonth <span class="ot">&lt;-</span> crashes2019</span>
+<span id="cb473-15"><a href="flexdahsboard.html#cb473-15" tabindex="-1"></a></span>
+<span id="cb473-16"><a href="flexdahsboard.html#cb473-16" tabindex="-1"></a>byMonth<span class="sc">$</span>date <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(byMonth<span class="sc">$</span>date)</span>
+<span id="cb473-17"><a href="flexdahsboard.html#cb473-17" tabindex="-1"></a></span>
+<span id="cb473-18"><a href="flexdahsboard.html#cb473-18" tabindex="-1"></a>byMonth<span class="sc">$</span>date <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">floor_date</span>(byMonth<span class="sc">$</span>date, <span class="st">&#39;month&#39;</span>)</span>
+<span id="cb473-19"><a href="flexdahsboard.html#cb473-19" tabindex="-1"></a></span>
+<span id="cb473-20"><a href="flexdahsboard.html#cb473-20" tabindex="-1"></a>byMonth <span class="ot">&lt;-</span> byMonth <span class="sc">%&gt;%</span></span>
+<span id="cb473-21"><a href="flexdahsboard.html#cb473-21" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(date) <span class="sc">%&gt;%</span></span>
+<span id="cb473-22"><a href="flexdahsboard.html#cb473-22" tabindex="-1"></a>  <span class="fu">count</span>()</span>
+<span id="cb473-23"><a href="flexdahsboard.html#cb473-23" tabindex="-1"></a></span>
+<span id="cb473-24"><a href="flexdahsboard.html#cb473-24" tabindex="-1"></a><span class="co"># The third dataset</span></span>
+<span id="cb473-25"><a href="flexdahsboard.html#cb473-25" tabindex="-1"></a>injuredAndKilled <span class="ot">&lt;-</span> crashes2019 <span class="sc">%&gt;%</span></span>
+<span id="cb473-26"><a href="flexdahsboard.html#cb473-26" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">injured =</span> <span class="fu">sum</span>(injured), <span class="at">killed =</span> <span class="fu">sum</span>(killed))</span>
+<span id="cb473-27"><a href="flexdahsboard.html#cb473-27" tabindex="-1"></a></span>
+<span id="cb473-28"><a href="flexdahsboard.html#cb473-28" tabindex="-1"></a><span class="co"># Saving the datasets</span></span>
+<span id="cb473-29"><a href="flexdahsboard.html#cb473-29" tabindex="-1"></a><span class="fu">fwrite</span>(byZip, <span class="st">&#39;byZip.csv&#39;</span>)</span>
+<span id="cb473-30"><a href="flexdahsboard.html#cb473-30" tabindex="-1"></a><span class="fu">fwrite</span>(byMonth, <span class="st">&#39;byMonth.csv&#39;</span>)</span>
+<span id="cb473-31"><a href="flexdahsboard.html#cb473-31" tabindex="-1"></a><span class="fu">fwrite</span>(injuredAndKilled, <span class="st">&#39;injuredAndKilled.csv&#39;</span>)</span></code></pre></div>
 </div>
-<div id="layouts" class="section level2">
-<h2><span class="header-section-number">0.23</span> Layouts</h2>
+<div id="layouts" class="section level2 hasAnchor" number="0.21">
+<h2><span class="header-section-number">0.21</span> Layouts<a href="flexdahsboard.html#layouts" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Flexdashboard provides multiple layout patterns, however, since this is only a functional introduction to the topic, I will show you only the two layouts that I like the most, the column-based and the row-based. I will show you how to create both layouts using the same data. You do not have to create both. Just pick the one that you prefer (row or column based). To create a flexdashboard, you need to go to ‘File’ -&gt; ‘R Markdown..’ -&gt; ‘From Template’ -&gt; ‘Flex Dashboard’. Name it something and click ‘OK’.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex1.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
-<div id="column-based" class="section level3">
-<h3><span class="header-section-number">0.23.1</span> Column based</h3>
+<div id="column-based" class="section level3 hasAnchor" number="0.21.1">
+<h3><span class="header-section-number">0.21.1</span> Column based<a href="flexdahsboard.html#column-based" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>When we hit ‘OK’, Rstudio gives as a column based template, which is cool. Lets explore it. Flexdashboard has similar structure to Rmarkdown. It has the same five components that the markdown has. The difference is the layout. Below, I highlighted the areas that are different. You can see two main differences:</p>
 <ul>
 <li><ol style="list-style-type: decimal">
 <li>Special syntax for specifying columns (or rows if the dashboard is row-based), and</li>
 </ol></li>
-<li><ol start="2" style="list-style-type: decimal">
-<li>the triple hashes. The triple hashes create boxes in flexdashboard. As you might recall, in a simple markdown a triple hash sign specifies the smallest title.</li>
-</ol></li>
+<li>2) the triple hashes. The triple hashes create boxes in flexdashboard. As you might recall, in a simple markdown a triple hash sign specifies the smallest title.</li>
 </ul>
 <p>Enough reading, you will understand better if you just knit this dashboard. Go ahead and press ‘Knit’.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex2.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex3.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>There you go. We got an empty dashboard. The whole layout thing should become clear now. We got the main header (blue top bar) that displays the title and three boxes that we created in the layout. As far as I know, the width of a page in R, usually, adds up to 1200px or 12, depending on the context. It does not strictly apply to flexdahsboard for some reason. In the template, we can see that the widths of two columns adds up to a thousand. Even if you change the width of one of the columns to, lets say, 5000, it wont break it. Instead, it resizes proportionally. What does it mean? Means that you will have to experiment with sizes. It is not a real problem, though, so, lets move on. Lets actually insert our crash map into the main window.</p>
 <p>Before we are able to recreate the map from the last chapter, we need to load the libraries that we will be using. They are the libraries that we have been using so far. You can just copy and paste them from our previous projects, or you can type them if you want. Use the illustration below as a reference. Make sure you have all of them installed and loaded.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex5.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Now that we got the libraries down, lets prepare the data for the map. We have already done all these steps in the previous chapter, so you can just copy and paste them into the chunk. Use the illustration below as a reference.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex6.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>The data are ready. Now, literally, just copy the map code from the previous chapter and paste in the first empty chunk provided in the template under the ‘### Chart A’. Use the illustration below as a reference.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex7.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>We have enough code in there to see some nice results already. Lets knit the document to see what it looks like at this stage. Press ‘Knit’.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex4.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>This is really good already. The structure is there. The map is fully interactive. We are half way there. Lets load the second data-set. It will serve as the base for the bar plot that we will fit into the second box of the dashboard. The second one is much easier, because we do not need to aggregate and join anything. When we will read it in, the date column will turn into character. We will need to revert it back to a date. Reference the illustration below.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex8.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Once the data are in, we need to build our plot. The plot that we want to build here will be almost exactly the same as the bar plot that we built at the end of our big assignment. Go and find that plot. It is called ‘ourBarPlot’. Copy it and paste into the second empty chunk provided in the template under the ‘### Chart B’. There are a couple of things to change here. First, add the ‘fill = “blue”’ parameter to the geom_bar() function. This will change the color of our bars to blue. You can pick a different color if you want. It will be dark gray if we will not include it. Second, change the title to “”. We will later rename the ‘### Chart B’ to something else, and we do not want to have two titles there. Finally, wrap the ‘ourBarPlot’ in the ggplotly() function to turn the ggplot2 into plotly. Reference the illustration below.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex9.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Once you done, knit the dashboard to see what we got.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex10.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>We got two interactive elements that we learned in the last two chapters. Lets fill the third box. Remember, I mentioned some value box and that it was important. Let’s see what it is. Value boxes are great for highlighting important numbers. You can assign different colors to them and even add icons. It will be better if I just show you. Lets import the third data-set first. No modifications this time. Reference the illustration below.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex3rd.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Now, paste the following code in the empty chunk provided by the template under the ‘### Chart C’: valueBox(injuredAndKilled$injured, icon = ‘fa-angry’, color = ‘warning’). What does this mean?</p>
@@ -446,16 +376,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>Well, the valueBox() is the function for value boxes. It takes the number (which is contained in the column ‘injured’ of the table ‘injuredAndKilled’), icon (we are using the fontawesome icon library, here is the link for more information: <a href="https://fontawesome.com/icons?d=gallery" class="uri">https://fontawesome.com/icons?d=gallery</a>), and color. You might wonder, what does color = ‘warning’ mean? It is a bootstrap-library standard color. You will learn about bootsrap in the future. For now, just know that bootstrap is a styling library developed by tweeter for web development. There are just a few standard colors in bootstrap. For instance, warning means orange.</p>
 </div>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex11.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Let’s knit and see what we got.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex12.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Great. As you can see, we got an orange value box displaying the number of injuries in a big fat font with an angry face icon.</p>
@@ -464,62 +394,62 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <p>Lets add the second value box displaying the number of killed. We will use red color and some different icon for it. If we just add another chunk with similar code, the value boxes will overlap for some reason. We need to add ‘### Chart D’ for the second value box to be properly displayed. It does not have to be ‘Chart D’ precisely, it be called anything. We will rename them all later. Use the illustration below as reference.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex13.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>We are almost done here. Let’s knit and see what everything looks like.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex14.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Perfect. We are done here. One last thing to do is to change the names of the boxes from Chart A,B,C, and D to proper names. For example, instead of ‘### Chart A’ I wrote ‘### Number of Car Accidents by Zipcode in 2019’. You can rename them as you see fit. Use the illustration below as a reference for the names.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex15.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>This is it for the row-based flexdashboard. It looks really good and is informative enough to share with others. You should have an HTML file with this dashboard in your project’s folder. That HTML can be opened by most browsers and is small enough to be shared via email.</p>
 </div>
-<div id="row-based" class="section level3">
-<h3><span class="header-section-number">0.23.2</span> Row based</h3>
+<div id="row-based" class="section level3 hasAnchor" number="0.21.2">
+<h3><span class="header-section-number">0.21.2</span> Row based<a href="flexdahsboard.html#row-based" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We will not have to change much to switch from the column-based layout to the row-based. Go the the hat of the document and change the orientation parameter to ‘rows’. See the illustration below.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex16.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>In the body, change ‘Column’ to ‘Row’ and instead of data-width = … write data-height = … . You can knit the document now, but you will see that the layout is not great at all. We will have to move our bar plot from the second row to the first one. Do it according to the illustration below. Once done, knit the document to see what it looks like.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex17.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>It is better but the value boxes are too tall. Change the height of the second row to 150 like below.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex18.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>We should be go to go. Knit.</p>
 <center>
-<div class="figure">
+<div class="float">
 <img src="flex19.png" alt="New session." />
-<p class="caption">New session.</p>
+<div class="figcaption">New session.</div>
 </div>
 </center>
 <p>Good. This is usable but I prefer the column-based one.</p>
 </div>
 </div>
-<div id="conclusion" class="section level2">
-<h2><span class="header-section-number">0.24</span> Conclusion</h2>
+<div id="conclusion" class="section level2 hasAnchor" number="0.22">
+<h2><span class="header-section-number">0.22</span> Conclusion<a href="flexdahsboard.html#conclusion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In this section we covered everything that you need to really get started with this cool tool. There are more than just two layouts that I showed you here. However, these two are the easiest to get started with. You should use them as base-layers for your experimentation. As I said a few times here, it is much much easier to take a working prototype and start layering thing on top. You can do interesting things with flexdashboard. You can add tabs to boxes and even add multiple pages. At the moment, it should be impressive to you, but you will quickly realize, just like I did, that flexdashboard can not do all the thing that you want. Therefore, there is no point in trying to truly master it. Instead, it makes sense to practice with it a little bit, add it to your toolbox, and move on to the topic of web applications.</p>
 <div class="infobox caution">
 <p>This is the end of this book. I will not be teaching you anything else here. Instead, as a bonus, I want to show you a little preview of what we will be doing in the next books.</p>
@@ -539,7 +469,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
-<script src="libs/gitbook-2.6.7/js/lunr.js"></script>
 <script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
@@ -550,34 +479,42 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-"sharing": {
-"github": false,
-"facebook": true,
-"twitter": true,
-"google": false,
-"linkedin": false,
-"weibo": false,
-"instapaper": false,
-"vk": false,
-"all": ["facebook", "google", "twitter", "linkedin", "weibo", "instapaper"]
-},
-"fontsettings": {
-"theme": "white",
-"family": "sans",
-"size": 2
-},
-"edit": {
-"link": "https://github.com/rstudio/bookdown-demo/edit/master/06-flexdashboard.Rmd",
-"text": "Edit"
-},
-"history": {
-"link": null,
-"text": null
-},
-"download": ["R_Not_the_Best_Practices.pdf", "R_Not_the_Best_Practices.epub"],
-"toc": {
-"collapse": "subsection"
-}
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/nvoevodin/R_Not_the_Best_Practices/edit/master/06-flexdashboard.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["R_Not_the_Best_Practices.pdf", "R_Not_the_Best_Practices.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
 });
 });
 </script>

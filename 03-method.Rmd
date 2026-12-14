@@ -1,6 +1,6 @@
 # Your Code Basics {-}
 
-This section covers the fundamentals of the R language. Things like data types and structures, functions and libraries, data formats, loops and more, are all the horrible things that you need to have some understanding of right now. I wish we could skip this shit and go straight to good stuff, but unfortunately, we can’t. These topics will come up again and again and you will just fuck yourself up if you don’t at least know about them. I will try to keep it as interesting as possible so bear with me on the adult material.
+This section covers the fundamentals of the R language. Things like data types and structures, functions and libraries, data formats, loops and more, are all the horrible things that you need to have some understanding of right now. I wish we could skip this stuff and go straight to good stuff, but unfortunately, we can’t. These topics will come up again and again and you will just heck yourself up if you don’t at least know about them. I will try to keep it as interesting as possible so bear with me on the adult material.
 
 Remember, you’re still sitting in your cubicle at work familiarizing yourself with R. Your boss is out for a while and gave you a few days to settle down and get more comfortable with R in particular. Nobody else has really bothered you up until now, but you suspect that it might change soon. You don’t want to look like an incompetent degenerate, so you jump back into learning R.
 
@@ -79,7 +79,7 @@ print(presidentFull)
 print(paste('Donald','Trump'))
 ```
 
-As you can see, the results of all three methods are the same. Here, we used the function paste(). It’s a very useful function, and we will be using it a lot. Have you noticed that when we pasted those strings together, there was a space automatically added? We pasted ‘Donald’ and ‘Trump’ together and got ‘Donald Trump’? If you are not a programmer, this is something you would expect. Because, why the hell not? In programming, you have to be precise, because a computer does not know what the fuck is going on. It just interprets your commands. This time, it just so happened, that this particular function paste() automatically adds a space between the things that you are trying to put together. But what if you did not want that space there? For that, there is a second variation of the paste() function called paste0(). Let’s see how it works.
+As you can see, the results of all three methods are the same. Here, we used the function paste(). It’s a very useful function, and we will be using it a lot. Have you noticed that when we pasted those strings together, there was a space automatically added? We pasted ‘Donald’ and ‘Trump’ together and got ‘Donald Trump’? If you are not a programmer, this is something you would expect. Because, why the hell not? In programming, you have to be precise, because a computer does not know what the heck is going on. It just interprets your commands. This time, it just so happened, that this particular function paste() automatically adds a space between the things that you are trying to put together. But what if you did not want that space there? For that, there is a second variation of the paste() function called paste0(). Let’s see how it works.
 
 ```{r nice-fig4, fig.cap='Here is a nice figure!', out.width='80%', fig.asp=.75, fig.align='center'}
 # Check it out. This prints them together without a space.
@@ -163,7 +163,7 @@ first1 <- 'Donald'
 first2 <- 'Donald '
 ```
 
-Now, let’s check if they are the same shit; for this we need a logical equality operator ‘==’. It works just like a regular equal ‘=’ sign but returns true or false. This is how we can compare characters and other non-numbers. Do not worry about it now, we will talk about it in depth later. So, let’s see if ‘Donald’ equals ‘Donald ’:
+Now, let’s check if they are the same stuff; for this we need a logical equality operator ‘==’. It works just like a regular equal ‘=’ sign but returns true or false. This is how we can compare characters and other non-numbers. Do not worry about it now, we will talk about it in depth later. So, let’s see if ‘Donald’ equals ‘Donald ’:
 
 ```{r out.width='80%', fig.asp=.75, fig.align='center'}
 first1 == first2
@@ -291,7 +291,7 @@ if (president == 'Trump'){
 }
 ```
 
-What the fuck just happened here? Number 0: we stored ‘Trump’ in the president variable. Number 1: in the {if else statement} we basically asked: ‘does variable president equal ’Trump’?’ and if it does, run the Number 2 and Number 3. Number 2: paste together the contents of the variable president and the character string ‘is the president’ and print it. Number 3 Print a logical expression comparing the contents of the variable president to ‘Trump,’ it only has 2 options as you remember. In Number 4 we basically check what should happen if Number 1 is FALSE. If the variable president doesn’t equal ‘Trump’, Number 5 should kick in. Number 5 here is pretty much the same as Number 2. The main point of the {if else} statements is that only one of these two options can be TRUE and therefore, only one gets executed, in this case it is the Number 2 and Number 3.
+What the heck just happened here? Number 0: we stored ‘Trump’ in the president variable. Number 1: in the {if else statement} we basically asked: ‘does variable president equal ’Trump’?’ and if it does, run the Number 2 and Number 3. Number 2: paste together the contents of the variable president and the character string ‘is the president’ and print it. Number 3 Print a logical expression comparing the contents of the variable president to ‘Trump,’ it only has 2 options as you remember. In Number 4 we basically check what should happen if Number 1 is FALSE. If the variable president doesn’t equal ‘Trump’, Number 5 should kick in. Number 5 here is pretty much the same as Number 2. The main point of the {if else} statements is that only one of these two options can be TRUE and therefore, only one gets executed, in this case it is the Number 2 and Number 3.
 
 Now, let’s change the president variable to good old Obama, and see if he is still president.
 
@@ -375,7 +375,7 @@ Now, load it.
 library(lubridate)
 ```
 
-You are doing great! Just messing with you, you have not really done shit yet!
+You are doing great! Just messing with you, you have not really done stuff yet!
 
 Lets first create a date:
 
@@ -402,7 +402,7 @@ Ymd here stands for year month and day. Lubridate has other variations as well.
 class(date1)
 ```
 
-You would ask, ‘How is it different from having a date as a character?’ Sometimes it isn’t, but, at some point, you’ll want to do some math with your dates. For example, adding a day to a date. It’s impossible to do with a character, unless you want to manually retype shit every time.
+You would ask, ‘How is it different from having a date as a character?’ Sometimes it isn’t, but, at some point, you’ll want to do some math with your dates. For example, adding a day to a date. It’s impossible to do with a character, unless you want to manually retype stuff every time.
 
 Let’s see how it works with dates:
 
@@ -417,7 +417,7 @@ This was just a short introduction to the topic of dates. I only showed you one 
 
 ### Type Conversions
 
-You are going to encounter many instances when you will be trying to match one dataset with another and it just won’t match. You look at your data, and it seems fine and clean. You check the column names, and they seem good for matching. What is going on? In many cases, it is just your data types are different. For example, a column where you have dates got converted to a character type, or some column where you had colors stored as character got converted to a factor type. It’s super annoying and it happens more often than you think. You need to be able to deal with that shit. Besides fixing types when they are causing you problems, there are going to be even more cases when you’re going to want to convert types for your analysis or something, so, don’t worry, it is not all bad. Let’s see how it works:
+You are going to encounter many instances when you will be trying to match one dataset with another and it just won’t match. You look at your data, and it seems fine and clean. You check the column names, and they seem good for matching. What is going on? In many cases, it is just your data types are different. For example, a column where you have dates got converted to a character type, or some column where you had colors stored as character got converted to a factor type. It’s super annoying and it happens more often than you think. You need to be able to deal with that stuff. Besides fixing types when they are causing you problems, there are going to be even more cases when you’re going to want to convert types for your analysis or something, so, don’t worry, it is not all bad. Let’s see how it works:
 
 ::: {.infobox .caution data-latex="{caution}"}
 Luckily, conversions are quite simple and very uniform across different types, meaning that the functions are kind of similar. 
@@ -465,7 +465,7 @@ number <- as.numeric(factor)
 print(number) 
 ```
 
-The number that we stored in the factor was 5, so why is it printing 1 now? Because it’s a fucking factor. It will mess you up! I’ll tell you why. Instead of printing the number that we stored, it printed the level associated with that number. The only thing that you need to remember, besides not using factors is the following:
+The number that we stored in the factor was 5, so why is it printing 1 now? Because it’s a really factor. It will mess you up! I’ll tell you why. Instead of printing the number that we stored, it printed the level associated with that number. The only thing that you need to remember, besides not using factors is the following:
 
 ```{r out.width='90%', fig.asp=.75, fig.align='center'}
 # Converting factor to character first and then to number.
@@ -512,7 +512,7 @@ print(dateSecond)
 class(dateSecond)
 ```
 
-As you can see, they do the same shit. However, as we progress, we will be doing more sophisticated date and time operations, and you’ll see why I am insisting on lubridate.
+As you can see, they do the same stuff. However, as we progress, we will be doing more sophisticated date and time operations, and you’ll see why I am insisting on lubridate.
 
 These conversions were basic, but even this basic stuff will cover 95% of what you will ever need when dealing with data type conversions. The only part that we will need to spend more time on in the next chapters is the dates and times part. Other than that, your data type conversion foundation is built.
 
@@ -589,7 +589,7 @@ This is about all you need to know about vectors at the moment. I don’t know a
 
 ### Lists
 
-Lists are similar to vectors in that they also store data inside. They are more complicated and are harder to understand right away. Lists store data hierarchically and apart from storing things like characters and numbers, they can also store vectors, data tables, as well as even other lists. They become very useful when you start working with loops. To give you an example, if you had fifty data tables and you wanted to do the same operation to all of them (something like converting all headers to upper case), instead of doing that shit fifty times, you would store all these data tables in a list, loop over it and apply that operation not just once, but to all elements of the list. It is an intermediate technic, so I don’t expect you to follow too much right now. Let me show you a few examples instead, so you could see how lists are different:
+Lists are similar to vectors in that they also store data inside. They are more complicated and are harder to understand right away. Lists store data hierarchically and apart from storing things like characters and numbers, they can also store vectors, data tables, as well as even other lists. They become very useful when you start working with loops. To give you an example, if you had fifty data tables and you wanted to do the same operation to all of them (something like converting all headers to upper case), instead of doing that stuff fifty times, you would store all these data tables in a list, loop over it and apply that operation not just once, but to all elements of the list. It is an intermediate technic, so I don’t expect you to follow too much right now. Let me show you a few examples instead, so you could see how lists are different:
 
 Now, do me a favor and create the same four vectors that we did in the previous section. Also, create a table with those four vectors, just like we did. Name it ‘table’.
 
@@ -699,23 +699,23 @@ nrow(newTable)
 ncol(newTable)
 ```
 
-These were some of the basics of data frames. It’s all you need to know for now. If I start to show you more shit now, I will lose your attention, because you’ll stop following at some point. I am telling you; we are going to be working with data frames so much that it will be the first thing that you master.
+These were some of the basics of data frames. It’s all you need to know for now. If I start to show you more stuff now, I will lose your attention, because you’ll stop following at some point. I am telling you; we are going to be working with data frames so much that it will be the first thing that you master.
 
-Let’s summarize what we have looked at, and hopefully learned, in this section. First, we looked at R’s basic data types, which are characters, numbers, booleans, factors, as well as dates. We also applied a few functions to them and saw how we can convert one type to another. Then, we looked at the main data structures. These are vectors, lists, and data frames (also known as data tables). We created them, used one as a part of the other, and saw how we can modify them at will. You might have found some of that boring as fuck, but you need to know this stuff to proceed. In the next section, we’re going to talk about functions (not the ones that you write for yourself, but the existing ones), libraries (packages), file formats, loops, and SQL queries.
+Let’s summarize what we have looked at, and hopefully learned, in this section. First, we looked at R’s basic data types, which are characters, numbers, booleans, factors, as well as dates. We also applied a few functions to them and saw how we can convert one type to another. Then, we looked at the main data structures. These are vectors, lists, and data frames (also known as data tables). We created them, used one as a part of the other, and saw how we can modify them at will. You might have found some of that boring as heck, but you need to know this stuff to proceed. In the next section, we’re going to talk about functions (not the ones that you write for yourself, but the existing ones), libraries (packages), file formats, loops, and SQL queries.
 
 ## Coding Tools
 
-We are done talking about the data types and structures. In this section, I would like to cover some ground on coding tools. I wasn’t sure what to name this section so I picked coding tools. Things like functions, libraries, loops, file formats, and SQL queries aren’t really data types or structures, nor are they coding, strictly speaking. Whatever, just fucking stick with coding tools.
+We are done talking about the data types and structures. In this section, I would like to cover some ground on coding tools. I wasn’t sure what to name this section so I picked coding tools. Things like functions, libraries, loops, file formats, and SQL queries aren’t really data types or structures, nor are they coding, strictly speaking. Whatever, just really stick with coding tools.
 
 ### Functions
 
-We are going to split functions in two types: ones that you wrote, and ones that were written for you. Forget about writing your own functions for now. Here, we will be covering the second type. R has tons of functions. One of the best things about R is that it’s open source. Anybody can write a function, package it, and release. Because of that, there are functions almost for anything. The flip side of that, is that there is a bunch of functions that do same shit. This makes it almost impossible to have one guiding rule for language usage - there is no one right way to do things. It also creates a lot of competition between package creators, as each tries to be the shit who created the best tool for the job.
+We are going to split functions in two types: ones that you wrote, and ones that were written for you. Forget about writing your own functions for now. Here, we will be covering the second type. R has tons of functions. One of the best things about R is that it’s open source. Anybody can write a function, package it, and release. Because of that, there are functions almost for anything. The flip side of that, is that there is a bunch of functions that do same stuff. This makes it almost impossible to have one guiding rule for language usage - there is no one right way to do things. It also creates a lot of competition between package creators, as each tries to be the stuff who created the best tool for the job.
 
 ::: {.infobox .note data-latex="{note}"}
 I personally enjoy to know more than one way to skin a cat (This is a joke!!! I do not support animal cruelty!!! I am serious!!!), but you might be different. There are distinct schools of thought in R, though. It’s not complete chaos so don’t worry. We will be following the two biggest ones.
 ::: 
 
-Anyway, there are also two types of functions (out of those that are written for you): built-in and from the outside. The built-in (also known as base) are the functions that come pre-installed with R. You can do a lot with just them. You can do all the math and stats operations, dates, basic plots, and more. That would be fucking stupid though. I am sure, there are purists who do that. Fuck them. R is powerful and amazing because of the wealth of third-party functions that are available for free to everyone. There are functions for everything. I, obviously, can’t show you all the functions, and there is no need to dive into them now, but I will show you a few as an example.
+Anyway, there are also two types of functions (out of those that are written for you): built-in and from the outside. The built-in (also known as base) are the functions that come pre-installed with R. You can do a lot with just them. You can do all the math and stats operations, dates, basic plots, and more. That would be really stupid though. I am sure, there are purists who do that. Heck them. R is powerful and amazing because of the wealth of third-party functions that are available for free to everyone. There are functions for everything. I, obviously, can’t show you all the functions, and there is no need to dive into them now, but I will show you a few as an example.
 
 We already installed and loaded the libraries that we will be using. But, in case you started a new session or something, lets load them again.
 
@@ -852,7 +852,7 @@ Splitting one column into two with an empty space in the middle (little advanced
 # Piping data into the function separate() and stroting the result
 # inside of data.
 data <- data %>%
-  separate(letters, into = c("columnA", "columnB"), by = ' ')
+  separate(letters, into = c("columnA", "columnB"), sep = ' ')
 # Printing.
 print(data)
 ```
@@ -865,7 +865,7 @@ Now, here is what it means. Think of %>% (pipe) operator as the word ‘THEN’.
 
 ::: {.infobox .note data-latex="{note}"}
 - STEP 2) data <- 
-- STEP 1) data %>% separate(letters, into = c("columnA", "columnB"), by = ' ') 
+- STEP 1) data %>% separate(letters, into = c("columnA", "columnB"), sep = ' ') 
 - STEP 3) print(data). 
 
 Step by step: 
@@ -876,7 +876,7 @@ Step by step:
 
 :::
 
-Apart from the ordering being not from left to right, it is pretty fucking straightforward. Now, on top of being somewhat easy to understand, this type of syntax is also very efficient. You can chain lots of operations like that. I know that you don’t give a shit about efficiency at the moment, you are just trying to get this to work. Therefore, here is a very simple scheme: 
+Apart from the ordering being not from left to right, it is pretty really straightforward. Now, on top of being somewhat easy to understand, this type of syntax is also very efficient. You can chain lots of operations like that. I know that you don’t give a stuff about efficiency at the moment, you are just trying to get this to work. Therefore, here is a very simple scheme: 
 
 ::: {.infobox .caution data-latex="{caution}"}
 dataframe <- dataframe %>% function(column) %>% function(column) %>% ....
@@ -914,7 +914,7 @@ Packages or Libraries are just containers for functions. There are tons of libra
   library(ggplot2) # for nice graphs
   library(scales) # combines with ggplot2 for scaling
   library(tibble) # for working with data and tables
-  library(RMySQL) # for sql queries using mysql database
+  # library(RMySQL) # for sql queries using mysql database (or RMariaDB)
 ```
 
 ::: 
@@ -950,14 +950,14 @@ Here is my example:
 
 ```{r out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
-fwrite(data, '//home//nkta//Desktop//book//bookData//data.csv')
+fwrite(data, 'data.csv')
 ```
 
 Lets read it back.
 
 ```{r out.width='100%', fig.asp=.75, fig.align='center'}
 # Reading.
-data1 <- fread('//home//nkta//Desktop//book//bookData//data.csv')
+data1 <- fread('data.csv')
 # Printing.
 print(data1)
 ```
@@ -968,9 +968,9 @@ Similar to csv but can have multiple tables. Basically, an excel spreadsheet. We
 
 ```{r out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
-write.xlsx(data1,'//home//nkta//Desktop//book//bookData//data1.xlsx')
+write.xlsx(data1,'data1.xlsx')
 # Reading.
-data2 <- read.xlsx('//home//nkta//Desktop//book//bookData//data1.xlsx')
+data2 <- read.xlsx('data1.xlsx')
 ```
 
 ### FST
@@ -979,9 +979,9 @@ This one is extremely fast. I think it was developed by Facebook to store huge d
 
 ```{r out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
-write.fst(data2,'//home//nkta//Desktop//book//bookData//data2.fst')
+write.fst(data2,'data2.fst')
 # Reading.
-data3 <- read.fst('//home//nkta//Desktop//book//bookData//data2.fst')
+data3 <- read.fst('data2.fst')
 ```
 
 There are also other popular formats that we will not be working with. They are RDS, JSON, and XML. You can look them up yourself.
@@ -996,29 +996,12 @@ SQL is extremely important. You won’t go far without it. I won’t teach you t
 
 This is how I think about the types of databases out there.
 
-- There are old piece of shit databases that, if you’re unlucky, you will be forced to work with at work. That would happen if your organization has old infrastructure and isn’t planning to change it. There won’t be a difference in SQL language between fast and slow databases so it doesn’t matter. You won’t be wasting time learning it, you will just struggle a lot with speed.
+- There are old piece of stuff databases that, if you’re unlucky, you will be forced to work with at work. That would happen if your organization has old infrastructure and isn’t planning to change it. There won’t be a difference in SQL language between fast and slow databases so it doesn’t matter. You won’t be wasting time learning it, you will just struggle a lot with speed.
 - If you are lucky, your database will be extremely fast, so fast that you will start to think that all databases are that fast. Such databases are not the most popular, because they are usually designed for some specific tasks and speed. They DO look like regular databases at first, but at some point, you will encounter their limitations - something small, something that you will need to do but it just will not be able to do. They might also be not free to use. I will show you such databases in the future and even teach you to set them up. Not now, though.
 
 ::: 
 
 First, let’s connect to our database. For this, we will use a function from the library ‘DBI’. Even though, we never loaded this package, it got automatically added when we loaded RMySQL. This happens all the time. When you try to install a package, R checks if that package relies on some other packages to work. If it does, but they are not installed, R will automatically install them. 
-
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting.
-connection = 
-# specifying database type.
-  dbConnect(drv = MySQL(),  
-# username
-    user = "fallenangel1", 
-# password
-    password = 'nvoevodin', 
-# address
-    host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-# port  
-    port = 3306, 
-# name of the database
-    dbname = 'nikita99') 
-```
 
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Connecting.
@@ -1059,7 +1042,7 @@ First, lets look at the list of tables inside:
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Listing tables.
 tables <- dbListTables(connection)
-  ```
+```
 
 Now, lets take the table 'book_table' and check the first 5 rows in there.
 
@@ -1092,13 +1075,13 @@ If you got that, perfect. If not, does not matter. It took me a while to even be
 data <- dbGetQuery(connection,"SELECT * FROM book_table")
 ```
 
-If we can just pull the entire table like that, why did I show you the limit thing, and why do we need SQL filtering and all that extra shit? Even with 100,000 rows, the table that we just pulled is considered tiny by the world of big data standards. This table took a second to pull and about 20mb of your RAM. Imagine you are working with a table that stores daily porn searches. It probably has billions of rows added every day. Pulling big tables like that will crash your computer every time in minutes. To avoid that, you must be able to pre-aggregate your pulls using SQL. There you go. We are not doing any porn aggregation yet so we are going to be ok with pulling the entire thing.
+If we can just pull the entire table like that, why did I show you the limit thing, and why do we need SQL filtering and all that extra stuff? Even with 100,000 rows, the table that we just pulled is considered tiny by the world of big data standards. This table took a second to pull and about 20mb of your RAM. Imagine you are working with a table that stores daily porn searches. It probably has billions of rows added every day. Pulling big tables like that will crash your computer every time in minutes. To avoid that, you must be able to pre-aggregate your pulls using SQL. There you go. We are not doing any porn aggregation yet so we are going to be ok with pulling the entire thing.
 
 Let me show you a few more pulls just for fun.
 
 Pulling just vin, year, and record date. I will be surrounding the name of the columns in ticks. Ticks are used when columns have spaces. Something like ‘vehicle_year’ would be ok without ticks. Generally, avoid using spaces when naming things in programming.
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling.
 data <- dbGetQuery(connection,"SELECT 
                    `vehicle vin number`,
@@ -1115,14 +1098,14 @@ Remember! There is no comma before FROM!
 
 Let’s see the first few rows. head() lets you select the first n rows.
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Printing the first three.
 print(head(data,3)) 
 ```
 
 Let’s count the number of VIN numbers by vehicles’ year.
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling and counting.
 data <- dbGetQuery(connection,"SELECT 
                    COUNT(`vehicle vin number`),
@@ -1139,7 +1122,7 @@ You should always disconnect from the database after you are done using it, beca
 
 ::: 
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Disconnecting.
 dbDisconnect(connection)
 ```
@@ -1156,7 +1139,7 @@ setDT(dbGetQuery(connection, paste0("SELECT
                                     GROUP BY `vehicle year`")),as.is = T). 
 ```
 
-The funny thing is that this query is exactly the same as the last one that we wrote, but it has all that extra shit on top of it. Misplace one comma or parenthesis and your whole code is fucked. I would be sitting for hours getting bombarded by fucking errors because of some stupid shit like that. When you are new, you just do not know what each dot or whatever means and that is natural. We will practice with it much more in this book.
+The funny thing is that this query is exactly the same as the last one that we wrote, but it has all that extra stuff on top of it. Misplace one comma or parenthesis and your whole code is stuck. I would be sitting for hours getting bombarded by really errors because of some stupid stuff like that. When you are new, you just do not know what each dot or whatever means and that is natural. We will practice with it much more in this book.
 
 You are done with the basics of R. Whatever was in this section is enough to get you started. We have looked at data types, structures, type conversions, functions, libraries, file formats, and SQL queries. That is a lot and boring, but absolutely necessary slush. There is a couple more things that I should have covered here but decided to leave them for later, loops and writing your own functions. We will not be using them any time soon. I will still talk about them later in this book, because you do need to know about them eventually. We are going back to the story. Tomorrow is Monday, you are going back to work. You have covered a lot of R ground and you think that whatever your boss throws at you tomorrow will be a piece of cake.
 

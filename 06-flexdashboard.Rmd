@@ -3,7 +3,7 @@
 You are back at work. Your completed your first major assignment and really impressed you superiors. You had a bit more free time and since you did not want to waste it, you spent that time learning interactive mapping techniques. You have built a few prototypes and even showed them around at work. People there are impressed that you continue developing but your place is very bottom-line oriented and you start hearing questions like: ‘how can we use a map like this?’ or ‘can we create a dashboard around it?’. After the euphoria of learning something new and cool subsides, you should really start thinking about the utility of you work.
 
 ::: {.infobox .caution data-latex="{caution}"}
-Producing scattered visualizations is OK, however, you work will be valued much more if you also include a presentation component to it. What kind of presentation component? Am I not fucking amazing already? You are. Compared to yourself who did not know shit just a few weeks ago, that is. 
+Producing scattered visualizations is OK, however, you work will be valued much more if you also include a presentation component to it. What kind of presentation component? Am I not really amazing already? You are. Compared to yourself who did not know stuff just a few weeks ago, that is. 
 :::
 
 So, put aside your imaginary glory and lets learn another cool presentation tool. It is called ‘Flexdashboard’, and it is similar to Rmarkdown that we covered at the end of the main assignment. The difference is the layout arrangement. The Rmardown is a report type of document where information is presented vertically, paragraph after paragraph. The flexdashboard lets you create a real dashboard with tabs, buttons, drop-downs, etc. It is as static as a markdown, however, if you dive deeper into it, there is a way to make it truly dynamic. We will not be doing that just yet, though. In this section, again, we will learn just enough about the topic so we can add it to our arsenal of R tools. 
@@ -33,18 +33,7 @@ We need to load the libraries and connect to the database again. After that, we 
     library(dplyr) 
     library(tidyr) 
     library(tibble) 
-    library(RMySQL)
-```
-
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting to the database
-connection = 
-  dbConnect(drv = MySQL(), 
-  user = "fallenangel1", 
-  password = 'nvoevodin', 
-  host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-  port = 3306, 
-  dbname = 'nikita99')
+    # library(RMySQL) # replaced by RMariaDB
 ```
 
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
@@ -58,7 +47,7 @@ connection =
   dbname = 'nikita99')
 ```
 
-```{r message=FALSE}
+```{r eval = F, message=FALSE}
 # Pulling initial data
 crashes2019 <- dbGetQuery(connection, 
   "SELECT * 

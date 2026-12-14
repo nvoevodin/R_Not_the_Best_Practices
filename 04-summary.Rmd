@@ -42,23 +42,11 @@ Loading the libraries.
   library(ggplot2) 
   library(scales) 
   library(tibble) 
-  library(RMySQL)
+  # library(RMySQL) # replaced by RMariaDB
   library(pbapply)
 ```
 
 Connecting to the database
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting.
-connection = 
-  dbConnect(
-    drv = MySQL(), 
-    user = "fallenangel1", 
-    password = 'nvoevodin', 
-    host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-    port = 3306, 
-    dbname = 'nikita99')
-```
-
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Connecting.
 connection = 
@@ -83,7 +71,7 @@ Note: Obviously, data is not updated live in this book. We’ll be simulating th
 
 Let’s see how many new vehicles we got today. We’ll assign today’s date to a variable and then pull the vin numbers from the first table only for that date.
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Creating today.
 today <- '2018-01-02'
 # Pulling.
@@ -94,6 +82,10 @@ lastVins <- dbGetQuery(connection, paste("SELECT
 first_seen as date 
 FROM book_table 
 where first_seen = '", today,"'", sep = ""))
+```
+
+```{r include = FALSE}
+lastVins <- read.csv("lastVins.csv", stringsAsFactors = FALSE)
 ```
 
 ### Step 3
@@ -171,7 +163,7 @@ unlink("data/*")
 
 Finally, we’re going to pull the second table from the database and combine it with the data that we just got.
 
-```{r out.width='100%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='100%', fig.asp=.75, fig.align='center'}
 # Renaming.
 colnames(NHTSAtable) <- c('vin','make','model','year','gas1','gas2')
 # Joining.
@@ -191,7 +183,7 @@ final <- rbind(old, lastVins)
 
 Lets write this out as a separate CSV file with today's date.
 
-```{r message=FALSE, nice-fig25, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, nice-fig25, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
 fwrite(final, paste0('vehiclesComplete_',Sys.Date(),'.csv'))
 ```
@@ -200,7 +192,7 @@ This is it for now! Your boss says: 'I know this is complicated and I do not exp
 
 ## Figuring It Out
 
-Well, what do you think? Piece of cake? Or piece of shit? I can tell you, when I first saw this, I thought to myself: ‘I am fucked!’ I honestly, did not understand anything from that. I sat there for an hour or two just mindlessly staring at the screen afraid to touch the keyboard. This code was shown to me in the morning. During the lunch break, I literally called my mom and said that I do not know what the fuck I am doing. That code was just that to my eyes; a code. I did not see the difference between variable names and functions; I did not know why the commas were where they were; I did not know why some brackets are square and others are round; I did now know anything; and I did not know where to start.
+Well, what do you think? Piece of cake? Or piece of stuff? I can tell you, when I first saw this, I thought to myself: ‘I am stuck!’ I honestly, did not understand anything from that. I sat there for an hour or two just mindlessly staring at the screen afraid to touch the keyboard. This code was shown to me in the morning. During the lunch break, I literally called my mom and said that I do not know what the heck I am doing. That code was just that to my eyes; a code. I did not see the difference between variable names and functions; I did not know why the commas were where they were; I did not know why some brackets are square and others are round; I did now know anything; and I did not know where to start.
 
 ::: {.infobox .note data-latex="{note}"}
 
@@ -255,7 +247,7 @@ Here we loaded libraries and connected to our database. I personally found it to
   library(ggplot2) # for nice graphs
   library(scales) # combines with ggplot2 for scaling
   library(tibble) # for working with data and tables
-  library(RMySQL) # for sql queries using mysql database
+  # library(RMySQL) # replaced by RMariaDB # for sql queries using mysql database
   library(pbapply) # looping function with progress bar
 
 ```
@@ -269,18 +261,6 @@ We’re using a MySQL database, which is the most popular free database today. A
 :::
  
 Here, we are storing the connection (result of the function dbConnect() inside the variable ‘connection’. We’ll be using that variable inside our SQL queries to execute them. You’ll see in a bit.
-
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting.
-connection = 
-  dbConnect(
-    drv = MySQL(), 
-    user = "fallenangel1", 
-    password = 'nvoevodin', 
-    host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-    port = 3306, 
-    dbname = 'nikita99')
-```
 
 ```{r eval = F, out.width='100%', fig.asp=.75, fig.align='center'}
 # Connecting.
@@ -314,7 +294,7 @@ The function dbGetQuery() here, takes two arguments: connection and the actual S
 
 We are selecting four columns. As you can see, some of them are surrounded with ticks (``). This is done because you can’t have spaces in column names in SQL. Ticks are a way around that limitation, but generally, you should avoid using spaces when naming columns in your databases, and everywhere else as well. Also, notice that one of the columns is renamed ‘vin’. Renaming columns like this makes it easier to work with the data later. You can rename any of them if you want.
 
-```{r out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling.
 lastVins <- dbGetQuery(connection, 
 paste("SELECT
@@ -324,6 +304,10 @@ paste("SELECT
 first_seen as date 
 FROM book_table 
 where first_seen = '", today,"'", sep = ""))
+```
+
+```{r include = FALSE}
+lastVins <- read.csv("lastVins.csv", stringsAsFactors = FALSE)
 ```
 
 In the end, you can see the variable ‘today’ wrapped in a lot of punctuation. That punctuation allows us to paste a predetermined date (2018-01-02) as a variable from outside of the SQL pull. It’s quite confusing in the beginning, but as you use SQL inside of R more and more it will definitely make more sense. the sep = "" input tells the function paste() to eliminate spaces when it pastes SQL language with the content of the ‘today’ variable (‘2018-01-02’). As I mentioned before, the same could be done with using function paste0().
@@ -358,7 +342,7 @@ head(vinVector)
 
 ::: {.infobox .caution data-latex="{caution}"}
 
-Time to retrieve the vehicles’ data that we want. For that, we’ll be using the API provided by the National Highway Traffic Safety Administration (NHTSA). This API needs a vector of VIN numbers and returns a table with many fields, from which we will only select the ones that we want. This will be, by far, the hardest step for you to understand and for me to explain. I am trying to look at this code through your eyes and also remembering how I saw it when I didn’t know shit. You are definitely are not ready yet to understand how this part works, so, for now, just observe how it works. I will explain every part though. We will also rewrite it later in the book to make it much simpler looking. However, it’s still important for you to understand how this code, even as complex written, works. In my estimation, you’ll probably be able to replicate it from scratch for some other project in about nine months of learning and using R daily. So, DO come back to this section after some time and see if you understand it better.
+Time to retrieve the vehicles’ data that we want. For that, we’ll be using the API provided by the National Highway Traffic Safety Administration (NHTSA). This API needs a vector of VIN numbers and returns a table with many fields, from which we will only select the ones that we want. This will be, by far, the hardest step for you to understand and for me to explain. I am trying to look at this code through your eyes and also remembering how I saw it when I didn’t know stuff. You are definitely are not ready yet to understand how this part works, so, for now, just observe how it works. I will explain every part though. We will also rewrite it later in the book to make it much simpler looking. However, it’s still important for you to understand how this code, even as complex written, works. In my estimation, you’ll probably be able to replicate it from scratch for some other project in about nine months of learning and using R daily. So, DO come back to this section after some time and see if you understand it better.
 
 - Step 4.1. Writing a function to call the API. We will place this function inside of a loop that will feed one vin number at a time to it. So, as the loop goes from the vin number one to number two and so on, this function will kick in for every vin and produce something. We’re calling this function ‘return_vins’. It takes one input, we are calling it ‘my_vin’. We can call it anything, it’s just a name. Usually, I use ‘x’ or ‘i’ to name inputs.
 
@@ -481,28 +465,28 @@ The final two steps will be a breeze compared to step four. We are going to pull
 
 Here, we are renaming the columns so they will match our old columns.
 
-```{r message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
 # Renaming.
 colnames(NHTSAtable) <- c('vin','make','model','year','gas1','gas2')
 ```
 
 Here, we are joining the data that we just got from the API with the data that we initially pulled from the database in step 2. We are placing the initial table on the left and the one we want to join on the right. We already know that both have the column ‘vin’ so we do not need to specify what we are joining on. You can though.
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Joining.
 lastVins <- left_join(lastVins,NHTSAtable)
 ```
 
 Here, we are pulling all of our vehicles so we can stack the ones that we just got on top. We are still using the same connection variable ‘connection’. We are passing it as the first input to the dbGetQuery() function. The second argument is the actual SQL language wrapped in quotation marks. SELECT * FROM … means select everything from…
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling.
 old <- dbGetQuery(connection,"SELECT * FROM fin_book_table")
 ```
 
 As we pulled the data, we noticed that the pull added the index column that we do not need. We will eliminate it with the following code:
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Removing first column.
 old <- old[,-1]
 ```
@@ -511,7 +495,7 @@ It says: take the table ‘old’ and eliminate the first column. Remember, the 
 
 Renaming the columns form the table ‘old’ so they match ‘lastVins’.
 
-```{r message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
 # Renaming.
 colnames(old) <- c('expiration date',
                    'vin',
@@ -526,7 +510,7 @@ colnames(old) <- c('expiration date',
 
 Here, we’re binding (stacking) these two tables together. For this to work we must make sure that the columns are named and formatted the same.
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Binding.
 final <- rbind(old, lastVins)
 ```
@@ -537,7 +521,7 @@ Let’s write this out as a separate CSV file with today’s date.
 
 Finally, we’re saving that final table. We are pasting the function Sys.Date() into the name of the file so if we repeat this tomorrow it won’t override the file. Sys.Date() generates today’s date as you might have guessed.
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
 fwrite(final, paste0('vehiclesComplete_',Sys.Date(),'.csv'))
 ```
@@ -641,7 +625,7 @@ class(addedTimeBack)
 
 This is not useful to at all right now. I showed format() to you to point out how we can use the time formatting to specify what we want our string to look like and not just what it looks like at the moment. Another reason is so you do not rely on format() and expect the datetime format out of it. I made this mistake a few times and it is very frustrating. 
 
-So, how do we get an actual datetime out of the datetime-looking string? as.POSIXct() does that. What the fuck is as.POSIXct()? A function to manipulate objects of class “POSIXct” representing calendar dates and times. I hated this function for a long time, because it sounded to me like some nonsense. Do not worry about it at the moment, it will come to you. Just think of it as equivalent of as.Date() for both date and time format. Before I demonstrate it to you, I want to, first, go over some of the format examples so that ‘%blabla-%blabla-%bla’ crap makes more sense to you.
+So, how do we get an actual datetime out of the datetime-looking string? as.POSIXct() does that. What the heck is as.POSIXct()? A function to manipulate objects of class “POSIXct” representing calendar dates and times. I hated this function for a long time, because it sounded to me like some nonsense. Do not worry about it at the moment, it will come to you. Just think of it as equivalent of as.Date() for both date and time format. Before I demonstrate it to you, I want to, first, go over some of the format examples so that ‘%blabla-%blabla-%bla’ junk makes more sense to you.
 
 First, let’s get today’s date
 
@@ -919,18 +903,6 @@ You do not really need to see the benefit of using lubridate over other datetime
 
 When I started, I experimented with bunch of different libraries designed to work with dates. A lot of times, I just got stuck due to the sheer number of them. Sometimes function names were the same and I did not understand why I was getting different results all the time. Sometimes, I would get a character string instead of a datetime and did not know why. I would spend hours figuring things out. I came to realization that, at least, for your first months, you should focus on lubridate for datetimes and then branch out once you are comfortable. For the final part of this section, lets pull our vehicles data from the database and see how we can use lubridate to play with it.
 
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting.
-connection = 
-  dbConnect(
-    drv = MySQL(), 
-    user = "fallenangel1", 
-    password = 'nvoevodin', 
-    host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-    port = 3306, 
-    dbname = 'nikita99')
-```
-
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
 # Connecting.
 connection = dbConnect(
@@ -944,7 +916,7 @@ connection = dbConnect(
 
 Let’s pull the whole table with the vehicles.
 
-```{r error=TRUE, message = F,  out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, error=TRUE, message = F,  out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling.
 vehicles <- dbGetQuery(connection,"SELECT * FROM fin_book_table")
 ```
@@ -1004,7 +976,7 @@ print(firstSeenByMonth)
 
 This is it for this exercise. Whatever we just did is 90% of your usual workflow when dealing with dates. It can be more complex or less complex, but the structure and general steps are the same.
 
-```{r error=TRUE, message = F,  out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, error=TRUE, message = F,  out.width='90%', fig.asp=.75, fig.align='center'}
 # Disconnecting. 
 dbDisconnect(connection)
 ```
@@ -1095,21 +1067,9 @@ install.packages('jsonlite')
     library(ggplot2) 
     library(scales) 
     library(tibble) 
-    library(RMySQL)
+    # library(RMySQL) # replaced by RMariaDB
     library(pbapply)
     library(jsonlite)
-```
-
-```{r include = F, out.width='90%', fig.asp=.75, fig.align='center'}
-# Connecting.
-connection = 
-  dbConnect(
-    drv = MySQL(), 
-    user = "fallenangel1", 
-    password = 'nvoevodin', 
-    host = 'mybookdatabase.cgac79lt7rx0.us-east-2.rds.amazonaws.com', 
-    port = 3306, 
-    dbname = 'nikita99')
 ```
 
 ```{r eval = F, out.width='90%', fig.asp=.75, fig.align='center'}
@@ -1130,7 +1090,7 @@ Get rid of this: today <- ‘2018-01-02’. Storing dates inside of variables to
 
 Since we are not storing the date inside of the ‘today’ variable, we are not pasting that variable into the query. Therefore, we can get rid of the function paste() along with its command ‘sep = ""’ and the variable ‘today’ with all that confusing punctuation around it. We do need to change ‘today’ to an actual date though. After we are done with that, we can also change the column names just like we did in ‘vehicle vin number’. Our goal is to have column names without spaces. That would be it. Let’s see what we got:
 
-```{r nice-fig40, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, nice-fig40, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
 # Pulling.
 lastVins <- dbGetQuery(connection, 
 "SELECT
@@ -1154,7 +1114,7 @@ As you can see, it was not a dramatic change, but it eliminated some extra code.
 
 This step is straightforward. Nothing to see here.
 
-```{r nice-fig41, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, nice-fig41, fig.cap='Here is a nice figure!', out.width='90%', fig.asp=.75, fig.align='center'}
 # Trimming.
 lastVins$vin <- trimws(lastVins$vin)
 # Creating a vector.
@@ -1187,7 +1147,7 @@ Here is what I did instead.
 :::
 
 
-```{r message=FALSE, nice-fig42, fig.cap='Here is a nice figure!', out.width='100%'}
+```{r eval=FALSE, message=FALSE, nice-fig42, fig.cap='Here is a nice figure!', out.width='100%'}
 #1
 finalData = NULL 
 #2
@@ -1225,7 +1185,7 @@ I think, it is pretty cool how we were able to change that monstrosity into just
 
 There is nothing in the steps 5 and 6 that we should improve at the moment. If you do not remember what the commands below do, return to the previous section where I go over each line in detail.
 
-```{r message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
+```{r eval = F, message=FALSE, out.width='100%', fig.asp=.75, fig.align='center'}
 # Renaming.
 colnames(finalData) <- c('vin','make','model','year','gas1','gas2')
 # Joining
@@ -1243,18 +1203,18 @@ final <- rbind(old, lastVins)
 
 ### Step 6
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving the combined dataset.
 fwrite(final, paste0('vehiclesComplete_',Sys.Date(),'.csv'))
 ```
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval = F, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Disconnecting from the database.
 dbDisconnect(connection)
 ```  
 
 Lets also save the daily data that we worked on:
 
-```{r message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
+```{r eval=FALSE, message=FALSE, out.width='90%', fig.asp=.75, fig.align='center'}
 # Saving.
 fwrite(lastVins, 'lastVins.csv')
 ```
@@ -1818,13 +1778,13 @@ dataForLine <- dataForLine %>%
   dplyr::count()
 ```
 
-The data is now ready. Let’s build our first plot. First, I would like to go over some syntax. The main function that creates the plot is ggplot(). ggplot() takes two inputs: the data table that we are feeding it and aes(), which is short for esthetics, which nobody knows what the fuck that means. aes() will basically include the main parameters of your plot (x-axis, y-axis, color, and group) - do not worry, you will see. It all looks like this: 
+The data is now ready. Let’s build our first plot. First, I would like to go over some syntax. The main function that creates the plot is ggplot(). ggplot() takes two inputs: the data table that we are feeding it and aes(), which is short for esthetics, which nobody knows what the heck that means. aes() will basically include the main parameters of your plot (x-axis, y-axis, color, and group) - do not worry, you will see. It all looks like this: 
 
 ```{r eval=FALSE,  out.width='90%', fig.asp=.75, fig.align='center'}
 ggplot(data, aes(x = blabla, y = blabla, color = 'blabla', group = 'blabla'))
 ```
 
-The color and group are optional but really are not, meaning that your plot will render without them but it will look like shit. That gives us the base for our plot. At this stage it is empty. To add a line you need to add ‘+’ at the end and add geom_line(). That will look like this:
+The color and group are optional but really are not, meaning that your plot will render without them but it will look like stuff. That gives us the base for our plot. At this stage it is empty. To add a line you need to add ‘+’ at the end and add geom_line(). That will look like this:
 
 ```{r eval=FALSE,  out.width='90%', fig.asp=.75, fig.align='center'}
 ggplot(data, aes(...)) + geom_line()
@@ -2288,7 +2248,7 @@ There are five parts that I can identify:
 
 - The third is a ‘chunk’. Chunks are the building blocks of a markdown document. Any code that we wrote and ran so far in this book, we can run inside a chunk. To create a chunk, you need to write two sets of triple ticks. The space between them will be your chunk. 
 
-- The fourth element comes after the first set of triple ticks and is surrounded by curly braces. This is where you specify chunk parameters. There are many different parameters that you can specify there. You will see all of that for yourself when you start experimenting with markdowns. However, I will just give you a few most frequently-used parameters and what they do. When you press ‘knit’, the code that you write in those chunks gets executed line by line just like in regular R file. In most cases, you will not want the reader of your report to see the code behind your findings. The parameter ‘echo = False’ takes care of that. Also, as you might have noticed, any code can produce a bunch of warnings or messages. There are parameters for that too. There are parameters for width and height of your charts or illustrations, and a bunch of other crap as well. If I start to list all of them here, you will not remember. It is better if you just google them on case by case base when you need them. 
+- The fourth element comes after the first set of triple ticks and is surrounded by curly braces. This is where you specify chunk parameters. There are many different parameters that you can specify there. You will see all of that for yourself when you start experimenting with markdowns. However, I will just give you a few most frequently-used parameters and what they do. When you press ‘knit’, the code that you write in those chunks gets executed line by line just like in regular R file. In most cases, you will not want the reader of your report to see the code behind your findings. The parameter ‘echo = False’ takes care of that. Also, as you might have noticed, any code can produce a bunch of warnings or messages. There are parameters for that too. There are parameters for width and height of your charts or illustrations, and a bunch of other junk as well. If I start to list all of them here, you will not remember. It is better if you just google them on case by case base when you need them. 
 
 - The fifth part is the actual code that you include in a chunk. As I mentioned before, the code in the chunks runs just the same as the one that you have been practicing with so far. The difference here is that it is sectioned by chunks and you can apply different rules (parameters) to each chunk. 
 
@@ -2314,7 +2274,7 @@ Pretty cool, right? R and Rstudio makes it extremely easy to go from doing resea
 
 ::: {.infobox .note data-latex="{note}"}
 
-If you have not noticed yet, the document that you just produced is an html. This means that any browser can open your report. It might not seem like a big thing, but presenting your stuff from outside of your own computer can be a big fucking problem. Many tools that are popular now are very close-ended and will not let you do shit from outside, unless you give them your kidney.  
+If you have not noticed yet, the document that you just produced is an html. This means that any browser can open your report. It might not seem like a big thing, but presenting your stuff from outside of your own computer can be a big really problem. Many tools that are popular now are very close-ended and will not let you do stuff from outside, unless you give them your kidney.  
  
 :::
 
@@ -2354,7 +2314,7 @@ Ok, let’s start simulating a real report. You can write any text outside of yo
 
 </center>
 
-At this point, we have covered the core of the shit that we need to know about markdowns. From now on, we will be just copying and pasting our plots code and filling the voids with some generic text. Let’s create a new paragraph with a middle-size header called ‘Line Plot’ and random text. After that, create a chunk with the following parameters: {r, echo = False, error = False, message = False, message = False, fig.aling = ’center}.
+At this point, we have covered the core of the stuff that we need to know about markdowns. From now on, we will be just copying and pasting our plots code and filling the voids with some generic text. Let’s create a new paragraph with a middle-size header called ‘Line Plot’ and random text. After that, create a chunk with the following parameters: {r, echo = False, error = False, message = False, message = False, fig.aling = ’center}.
 
 Lets go over the parameters. The first one is the engine, in other words, the language that we are using, which is ‘r’. The next one is ‘echo = False’. Echo works just like the ‘include’ that we used in the first chunk. The difference is that ‘echo’ will render the result of the code but not the code itself, and ‘include’ will not display anything if set to ‘false’. The next three parameters are ‘error’, ‘message’, and ‘warning’. These three are very similar as they block the display of errors, messages, and warnings. We do not need any, so we are setting them to ‘false’. The final parameter is ‘fig.align’. We want our plots at the center of the screen, so we are setting it to ‘center’. Again, you can include more parameters here, but we do not need to now. Now, we are ready to render our first plot. As you should remember, we saved the result of our aggregations for the line plot as ‘dataForLine.csv’. Let’s read it back to this chunk. Type:
 
@@ -2410,7 +2370,7 @@ Knit the report and the toc will look like the illustration below. You can now c
 
 </center>
 
-We are done with our report. You final document should look like this. Pretty fucking awesome.
+We are done with our report. You final document should look like this. Pretty really awesome.
 
 <center>
 
@@ -2461,7 +2421,7 @@ Do it for all three of them.
 
 </center>
 
-Knit the report again and you should end up with the report that is very interactive. You can zoom in, take a snapshot, hover to see the numbers, select and deselect data, etc. It is really fucking awesome for basically no effort. More importantly, it makes your report stand out. 
+Knit the report again and you should end up with the report that is very interactive. You can zoom in, take a snapshot, hover to see the numbers, select and deselect data, etc. It is really really awesome for basically no effort. More importantly, it makes your report stand out. 
 
 ## You are not an R maggot anymore
 

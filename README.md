@@ -1,3 +1,27 @@
-This is a minimal example of a book based on R Markdown and **bookdown** (https://github.com/rstudio/bookdown). Please see the page "[Get Started](https://bookdown.org/yihui/bookdown/get-started.html)" at https://bookdown.org/yihui/bookdown/ for how to compile this example into HTML. You may generate a copy of the book in `bookdown::pdf_book` format by calling `bookdown::render_book('index.Rmd', 'bookdown::pdf_book')`. More detailed instructions are available here https://bookdown.org/yihui/bookdown/build-the-book.html.
+# R, Not the Best Practices
 
-You can find the preview of this example at https://bookdown.org/yihui/bookdown-demo/.
+A practical, hands-on guide to learning R, SQL, data visualization, and interactive dashboards using real-world NYC vehicle and crash datasets.
+
+## Live Book
+
+Read the book online via GitHub Pages: [https://nvoevodin.github.io/R_Not_the_Best_Practices/](https://nvoevodin.github.io/R_Not_the_Best_Practices/)
+
+## Chapters
+
+1. **Literature & Setup** — Installing R, RStudio, and getting oriented
+2. **Application** — Working with real-world datasets (NYC TLC & NYPD crash data)
+3. **Method** — Data wrangling, SQL integration, and cleaning
+4. **Summary** — Exploratory data analysis and visualization
+5. **Maps** — Interactive geospatial visualization with Leaflet
+6. **Flexdashboard** — Building static and interactive dashboards
+7. **Shiny** — Creating interactive web applications in R
+8. **Final Thoughts** — Next steps and resources
+9. **References**
+
+## Building Locally
+
+```r
+bookdown::render_book("index.Rmd", "bookdown::gitbook")
+```
+
+The rendered HTML output is written to `docs/`.
